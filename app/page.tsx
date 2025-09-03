@@ -812,16 +812,22 @@ export default function ValorDashboard() {
   }
 
   const MobileTableNavigation = () => (
-    <div className="md:hidden bg-card border-b border-border">
+    <div className="md:hidden valor-mobile-table">
       <div className="p-4">
         <h3 className="text-sm font-semibold text-muted-foreground mb-3 valor-text-glow">VALOR Proof Components</h3>
         <div className="overflow-x-auto">
           <table className="w-full min-w-max">
             <thead>
               <tr className="border-b border-border">
-                <th className="text-left p-2 text-xs font-medium text-muted-foreground">Component</th>
-                <th className="text-left p-2 text-xs font-medium text-muted-foreground">Status</th>
-                <th className="text-left p-2 text-xs font-medium text-muted-foreground">Action</th>
+                <th className="text-left p-3 text-xs font-medium text-muted-foreground sticky top-0 bg-muted z-10">
+                  Component
+                </th>
+                <th className="text-left p-3 text-xs font-medium text-muted-foreground sticky top-0 bg-muted z-10">
+                  Status
+                </th>
+                <th className="text-left p-3 text-xs font-medium text-muted-foreground sticky top-0 bg-muted z-10">
+                  Action
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -832,10 +838,10 @@ export default function ValorDashboard() {
                     key={key}
                     className={`border-b border-border/50 ${activeProof === key ? "bg-primary/10" : "hover:bg-muted/50"} transition-colors`}
                   >
-                    <td className="p-2">
+                    <td className="p-3">
                       <button
                         onClick={() => handleProofChange(key)}
-                        className="flex items-center gap-2 text-left w-full min-w-0 valor-focus-ring rounded p-1"
+                        className="component-button flex items-center gap-2 text-left w-full min-w-0 valor-focus-ring rounded p-2"
                         aria-current={activeProof === key ? "page" : undefined}
                       >
                         <IconComponent className="h-4 w-4 flex-shrink-0 valor-hologram" aria-hidden="true" />
@@ -845,15 +851,15 @@ export default function ValorDashboard() {
                         </div>
                       </button>
                     </td>
-                    <td className="p-2">{getStatusBadge(proof.status)}</td>
-                    <td className="p-2">
+                    <td className="p-3">{getStatusBadge(proof.status)}</td>
+                    <td className="p-3">
                       {proof.command && (
                         <Button
                           size="sm"
                           variant="outline"
                           onClick={() => handleRunCommand(key)}
                           disabled={runningCommand === key}
-                          className="valor-button valor-focus-ring text-xs"
+                          className="valor-button valor-focus-ring text-xs min-h-[44px] min-w-[44px]"
                         >
                           {runningCommand === key ? (
                             <Loader2 className="h-3 w-3 animate-spin" />
@@ -968,9 +974,9 @@ export default function ValorDashboard() {
         </aside>
 
         <main className="valor-main-content">
-          <div className="h-full flex flex-col overflow-hidden">
-            <MobileTableNavigation />
+          <MobileTableNavigation />
 
+          <div className="flex-1 overflow-auto p-6 space-y-6">
             <header className="border-b border-border bg-card/50 backdrop-blur-sm flex-shrink-0">
               <div className="valor-container flex items-center justify-between p-3 md:p-4">
                 <button
