@@ -53,7 +53,7 @@ const systemMetrics = [
 const coreComponents = [
   {
     id: "pqCrypto",
-    title: "🛡️ **A. PQ Cryptography**",
+    title: "🛡️ A. PQ Cryptography",
     description: "🔐 Dual-signature quantum resistance",
     icon: Shield,
     status: "verified",
@@ -61,7 +61,7 @@ const coreComponents = [
   },
   {
     id: "e2eCommitment",
-    title: "🔒 **B. End-to-End Commitment**",
+    title: "🔒 B. End-to-End Commitment",
     description: "⚓ Four-Anchor verification protocol",
     icon: Lock,
     status: "verified",
@@ -69,7 +69,7 @@ const coreComponents = [
   },
   {
     id: "thermalStability",
-    title: "🌡️ **C. Thermal Stability**",
+    title: "🌡️ C. Thermal Stability",
     description: "🎛️ Lyapunov control system",
     icon: Thermometer,
     status: "verified",
@@ -77,7 +77,7 @@ const coreComponents = [
   },
   {
     id: "tlaSpec",
-    title: "📋 **D. TLA+ Specification**",
+    title: "📋 D. TLA+ Specification",
     description: "🔬 Formal verification models",
     icon: FileText,
     status: "verified",
@@ -85,7 +85,7 @@ const coreComponents = [
   },
   {
     id: "onchainConsistency",
-    title: "🔗 **E. On-Chain Consistency**",
+    title: "🔗 E. On-Chain Consistency",
     description: "⛓️ Blockchain state verification",
     icon: Link,
     status: "verified",
@@ -93,7 +93,7 @@ const coreComponents = [
   },
   {
     id: "collateralSafety",
-    title: "💰 **F. Collateral Safety**",
+    title: "💰 F. Collateral Safety",
     description: "⚖️ Risk assessment framework",
     icon: DollarSign,
     status: "verified",
@@ -101,7 +101,7 @@ const coreComponents = [
   },
   {
     id: "zkBlueprint",
-    title: "👁️ **G. ZK Blueprint**",
+    title: "👁️ G. ZK Blueprint",
     description: "🔐 Zero-knowledge proofs",
     icon: Eye,
     status: "verified",
@@ -109,7 +109,7 @@ const coreComponents = [
   },
   {
     id: "verificationScripts",
-    title: "💻 **H. Verification Scripts**",
+    title: "💻 H. Verification Scripts",
     description: "⚙️ Automated proof execution",
     icon: Code,
     status: "verified",
@@ -200,10 +200,7 @@ export default function SystemOverview() {
                           {getStatusBadge(component.status)}
                         </div>
                         <div className="space-y-2">
-                          <h3
-                            className="font-semibold text-sm leading-tight valor-text-glow"
-                            dangerouslySetInnerHTML={{ __html: component.title }}
-                          />
+                          <h3 className="font-semibold text-sm leading-tight valor-text-glow">{component.title}</h3>
                           <p className="text-xs text-muted-foreground leading-relaxed">{component.description}</p>
                           <div className="flex items-center gap-2">
                             <Badge variant="secondary" className="text-xs">
