@@ -173,7 +173,7 @@
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
   width: 100%;
   max-width: 320px;
-  z-index: 100; /* Highest z-index to ensure menu is always on top */
+  z-index: 1000; /* Highest z-index to ensure menu is always on top */
 }
 
 @media (max-width: 768px) {
@@ -182,7 +182,7 @@
     top: 0;
     left: -100%;
     height: 100vh;
-    z-index: 200; /* Even higher z-index for mobile overlay */
+    z-index: 1100; /* Even higher z-index for mobile overlay */
     transition: left 0.3s ease;
     width: 280px;
   }
@@ -198,7 +198,7 @@
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.5);
-    z-index: 150; /* Below sidebar but above all content */
+    z-index: 1050; /* Below sidebar but above all content */
   }
 }
 
@@ -221,51 +221,12 @@
   }
 }
 
-/* Enhanced mobile table with proper positioning and no overlays */
+/* Completely removed mobile table from main layout to prevent obstruction */
 .valor-mobile-table {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  width: 100%;
-  max-width: 100vw;
-  box-sizing: border-box;
-  position: relative;
-  z-index: 5; /* Lowered z-index to be below sidebar menu */
-  margin: 0;
-  padding: 0;
+  display: none; /* Hidden by default to prevent menu obstruction */
 }
 
-.valor-mobile-table table {
-  width: 100%;
-  min-width: 500px;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  position: relative;
-}
-
-.valor-mobile-table th,
-.valor-mobile-table td {
-  padding: 12px 8px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-  position: relative;
-}
-
-.valor-mobile-table th {
-  background: var(--muted);
-  font-weight: 600;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  position: sticky;
-  top: 0;
-  z-index: 6; /* Lower than sidebar but sticky within table */
-}
-
-/* Fixed card positioning to prevent overlays with tables */
+/* Enhanced card positioning with proper spacing */
 .valor-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -275,7 +236,7 @@
   max-width: 100%;
   overflow: hidden;
   box-sizing: border-box;
-  margin: 0 0 1rem 0;
+  margin: 1.5rem 0; /* Increased margin for better separation */
   position: relative;
   z-index: 2; /* Above main content but well below sidebar */
 }
@@ -284,7 +245,7 @@
   box-sizing: border-box;
 }
 
-/* Enhanced terminal positioning to prevent overlays */
+/* Enhanced terminal positioning with proper spacing */
 .valor-terminal {
   background: #000000;
   border: 1px solid var(--secondary);
@@ -295,7 +256,7 @@
   max-width: 100%;
   position: relative;
   z-index: 3; /* Slightly above cards but below sidebar */
-  margin: 0.5rem 0;
+  margin: 1rem 0; /* Proper spacing */
 }
 
 /* Enhanced responsive spacing to prevent element overlaps */
@@ -304,25 +265,22 @@
     overflow-x: hidden;
   }
 
-  .valor-mobile-table {
-    margin: 0;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-
   .valor-card {
-    margin: 0 0 1.5rem 0; /* Increased bottom margin for mobile */
+    margin: 1rem 0 2rem 0; /* Increased bottom margin for mobile */
     border-radius: 8px;
   }
 
   .valor-container {
-    padding: 0 0.5rem;
+    padding: 0 1rem; /* Increased padding for better mobile spacing */
   }
 
   /* Added proper spacing between sections to prevent overlaps */
-  .valor-main-content > * + * {
-    margin-top: 1rem;
+  .valor-main-content > div {
+    margin-bottom: 2rem;
+  }
+
+  .valor-main-content > div:last-child {
+    margin-bottom: 4rem; /* Extra space at bottom */
   }
 }
 
@@ -519,112 +477,6 @@
     @apply bg-background text-foreground;
     font-family: system-ui, -apple-system, sans-serif;
   }
-}
-
-/* Added mobile table navigation styles for Android compatibility */
-.valor-mobile-table {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-  width: 100%;
-  max-width: 100vw;
-  box-sizing: border-box;
-  position: relative;
-  z-index: 5; /* Lowered z-index to be below sidebar menu */
-  margin: 0;
-  padding: 0;
-}
-
-.valor-mobile-table table {
-  width: 100%;
-  min-width: 500px; /* Reduced minimum width for better mobile experience */
-  border-collapse: collapse;
-  table-layout: fixed; /* Better control over column widths */
-}
-
-.valor-mobile-table th,
-.valor-mobile-table td {
-  padding: 12px 8px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-  position: relative; /* Ensures proper stacking */
-}
-
-.valor-mobile-table th {
-  background: var(--muted);
-  font-weight: 600;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  position: sticky;
-  top: 0;
-  z-index: 6; /* Lower than sidebar but sticky within table */
-}
-
-.valor-mobile-table tr {
-  transition: background-color 0.2s ease;
-}
-
-.valor-mobile-table tr:hover {
-  background: var(--muted) / 50;
-}
-
-.valor-mobile-table tr.active {
-  background: var(--primary) / 10;
-  border-left: 3px solid var(--primary);
-}
-
-.valor-mobile-table button {
-  min-height: 44px; /* ADA compliant touch target */
-  min-width: 44px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.valor-mobile-table .component-button {
-  background: transparent;
-  border: none;
-  color: var(--foreground);
-  text-align: left;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.valor-mobile-table .component-button:hover {
-  background: var(--muted) / 30;
-}
-
-.valor-mobile-table .component-button:focus {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  background: var(--muted) / 50;
-}
-
-/* Enhanced mobile scrollbar styling */
-.valor-mobile-table::-webkit-scrollbar {
-  height: 8px;
-}
-
-.valor-mobile-table::-webkit-scrollbar-track {
-  background: var(--muted);
-  border-radius: 4px;
-}
-
-.valor-mobile-table::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 4px;
-  box-shadow: 0 0 5px rgba(255, 107, 53, 0.3);
-}
-
-.valor-mobile-table::-webkit-scrollbar-thumb:hover {
-  background: var(--primary) / 80;
 }
 
 /* Chrome-specific fixes for better rendering */
