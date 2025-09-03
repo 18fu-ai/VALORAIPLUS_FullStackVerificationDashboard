@@ -19,6 +19,8 @@ import {
   Terminal,
   Menu,
   X,
+  ExternalLink,
+  Mail,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -448,6 +450,308 @@ const Footer = () => (
   </div>
 )
 
+const InfoSection = () => (
+  <div className="space-y-8">
+    <Card className="border-primary/20 bg-gradient-to-br from-card to-card/50 valor-neural-shadow">
+      <CardHeader>
+        <CardTitle className="text-2xl font-semibold valor-fractal-text flex items-center gap-3">
+          <Shield className="h-8 w-8 valor-hologram text-primary" />
+          VALOR Ai+ Technology Stack
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="space-y-3">
+            <h3 className="font-semibold text-primary valor-text-glow">Core Technologies</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>• Post-Quantum Cryptography (Ed25519 + Dilithium)</li>
+              <li>• Four-Anchor Verification Protocol</li>
+              <li>• TLA+ Formal Specification</li>
+              <li>• Zero-Knowledge Proof Systems</li>
+              <li>• Lyapunov Stability Control</li>
+              <li>• Blockchain State Consistency</li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-semibold text-secondary valor-text-glow">Platform Domains</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a
+                  href="https://valoraiplus.com"
+                  className="text-primary hover:text-primary/80 transition-colors valor-focus-ring"
+                >
+                  valoraiplus.com
+                </a>{" "}
+                - Main Platform
+              </li>
+              <li>
+                <a
+                  href="https://18fu.ai"
+                  className="text-secondary hover:text-secondary/80 transition-colors valor-focus-ring"
+                >
+                  18fu.ai
+                </a>{" "}
+                - AI Development
+              </li>
+              <li>
+                <a
+                  href="https://18fu.cash"
+                  className="text-accent hover:text-accent/80 transition-colors valor-focus-ring"
+                >
+                  18fu.cash
+                </a>{" "}
+                - Financial Systems
+              </li>
+              <li>
+                <a
+                  href="https://scrollkeeper-codex.org"
+                  className="text-primary hover:text-primary/80 transition-colors valor-focus-ring"
+                >
+                  scrollkeeper-codex.org
+                </a>{" "}
+                - Documentation
+              </li>
+              <li>
+                <a
+                  href="https://skrollkeeper.org"
+                  className="text-secondary hover:text-secondary/80 transition-colors valor-focus-ring"
+                >
+                  skrollkeeper.org
+                </a>{" "}
+                - Security Archive
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-semibold text-accent valor-text-glow">Enterprise Partners</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>• That's Edutainment LLC™</li>
+              <li>• 32D LLC™</li>
+              <li>• Don Adams Productions™</li>
+            </ul>
+            <div className="pt-2 border-t border-border/30">
+              <p className="text-xs text-muted-foreground">
+                Contact:{" "}
+                <a href="mailto:donny@18fu.ai" className="text-primary hover:text-primary/80 valor-focus-ring">
+                  donny@18fu.ai
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-border/30 pt-6">
+          <h3 className="font-semibold text-primary valor-text-glow mb-4">Intellectual Property Protection</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div className="space-y-2">
+              <h4 className="font-medium text-secondary">Patents & Trademarks</h4>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>⚖️ Patents Pending - All Core Innovations</li>
+                <li>™ Registered Trademarks Protected</li>
+                <li>© IUP Copyrights - Full Code Registry</li>
+                <li>🔐 Code Registry: VALOR-2024-001</li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <h4 className="font-medium text-accent">Legal Framework</h4>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>📋 IP Classification: Proprietary</li>
+                <li>🏛️ Enterprise Licensing Available</li>
+                <li>🔒 Trade Secret Protection</li>
+                <li>⚡ Real-time Legal Monitoring</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+
+    <Card className="border-secondary/20 bg-gradient-to-br from-card to-card/50 valor-neural-shadow">
+      <CardHeader>
+        <CardTitle className="text-xl font-bold valor-fractal-text flex items-center gap-3">
+          <Activity className="h-6 w-6 valor-hologram text-secondary" />
+          Technical Architecture Overview
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="space-y-4">
+              <h3 className="font-semibold text-primary valor-text-glow">Verification Pipeline</h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow">
+                  <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                    <span className="text-xs font-bold text-primary">1</span>
+                  </div>
+                  <div>
+                    <div className="font-medium text-sm">Cryptographic Foundation</div>
+                    <div className="text-xs text-muted-foreground">PQ-resistant dual signatures</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow">
+                  <div className="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center">
+                    <span className="text-xs font-bold text-secondary">2</span>
+                  </div>
+                  <div>
+                    <div className="font-medium text-sm">Four-Anchor Protocol</div>
+                    <div className="text-xs text-muted-foreground">Multi-source verification</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow">
+                  <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+                    <span className="text-xs font-bold text-accent">3</span>
+                  </div>
+                  <div>
+                    <div className="font-medium text-sm">Formal Verification</div>
+                    <div className="text-xs text-muted-foreground">TLA+ mathematical proofs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="font-semibold text-secondary valor-text-glow">Security Guarantees</h3>
+              <div className="space-y-3 text-sm">
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="h-4 w-4 text-secondary mt-0.5 valor-hologram" />
+                  <div>
+                    <div className="font-medium">Quantum Resistance</div>
+                    <div className="text-xs text-muted-foreground">Future-proof cryptographic security</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="h-4 w-4 text-secondary mt-0.5 valor-hologram" />
+                  <div>
+                    <div className="font-medium">Mathematical Proofs</div>
+                    <div className="text-xs text-muted-foreground">Formally verified system properties</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="h-4 w-4 text-secondary mt-0.5 valor-hologram" />
+                  <div>
+                    <div className="font-medium">Real-time Monitoring</div>
+                    <div className="text-xs text-muted-foreground">Continuous system health validation</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="h-4 w-4 text-secondary mt-0.5 valor-hologram" />
+                  <div>
+                    <div className="font-medium">Enterprise Grade</div>
+                    <div className="text-xs text-muted-foreground">Production-ready scalability</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-border/30 pt-6">
+            <h3 className="font-semibold text-accent valor-text-glow mb-4">Developer Resources</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Card className="border-primary/20 valor-neural-shadow">
+                <CardContent className="p-4">
+                  <h4 className="font-medium text-primary mb-2">API Documentation</h4>
+                  <p className="text-xs text-muted-foreground mb-3">Complete integration guides and examples</p>
+                  <Button size="sm" variant="outline" className="valor-button valor-focus-ring bg-transparent">
+                    <ExternalLink className="h-3 w-3 mr-1" />
+                    View Docs
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="border-secondary/20 valor-neural-shadow">
+                <CardContent className="p-4">
+                  <h4 className="font-medium text-secondary mb-2">SDK Libraries</h4>
+                  <p className="text-xs text-muted-foreground mb-3">Multi-language development kits</p>
+                  <Button size="sm" variant="outline" className="valor-button valor-focus-ring bg-transparent">
+                    <Code className="h-3 w-3 mr-1" />
+                    Download
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="border-accent/20 valor-neural-shadow">
+                <CardContent className="p-4">
+                  <h4 className="font-medium text-accent mb-2">Enterprise Support</h4>
+                  <p className="text-xs text-muted-foreground mb-3">24/7 technical assistance</p>
+                  <Button size="sm" variant="outline" className="valor-button valor-focus-ring bg-transparent">
+                    <Mail className="h-3 w-3 mr-1" />
+                    Contact
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  </div>
+)
+
+const SystemOverview = () => (
+  <div className="space-y-6">
+    <InfoSection />
+
+    <Card className="border-primary/20 bg-gradient-to-br from-card to-card/50 valor-neural-shadow">
+      <CardHeader>
+        <CardTitle className="text-xl font-semibold valor-fractal-text">Proof Interconnectivity</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="mb-6 text-muted-foreground valor-text-base">
+          This diagram illustrates the logical flow and dependencies within the stack. Foundational proofs like PQ
+          Cryptography and the TLA+ Spec underpin verification scripts and on-chain components.
+        </p>
+        <div className="space-y-4">
+          <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow valor-text-sm">
+            A. PQ Cryptography & H. Verification Scripts
+          </div>
+          <div className="flex justify-center">
+            <span className="text-2xl text-primary valor-hologram" aria-hidden="true">
+              ↓
+            </span>
+          </div>
+          <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow valor-text-sm">
+            B. End-to-End Commitment Theorem (Four-Anchor)
+          </div>
+          <div className="flex justify-center">
+            <span className="text-2xl text-secondary valor-hologram" aria-hidden="true">
+              ↓
+            </span>
+          </div>
+          <div className="valor-responsive-grid">
+            <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow valor-text-sm">
+              D. TLA+ Spec
+            </div>
+            <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow valor-text-sm">
+              G. ZK Blueprint
+            </div>
+          </div>
+          <div className="flex justify-center">
+            <span className="text-2xl text-accent valor-hologram" aria-hidden="true">
+              ↓
+            </span>
+          </div>
+          <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow valor-text-sm">
+            E. On-Chain Consistency (Solidity)
+          </div>
+          <div className="flex justify-center">
+            <span className="text-2xl text-primary valor-hologram" aria-hidden="true">
+              ↓
+            </span>
+          </div>
+          <div className="valor-responsive-grid">
+            <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow valor-text-sm">
+              C. Thermal Stability Guard
+            </div>
+            <div className="text-center font-semibold p-3 bg-destructive/10 border border-destructive/30 rounded-md valor-neural-shadow valor-text-sm">
+              F. Collateral Safety Guard
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  </div>
+)
+
 export default function ValorDashboard() {
   const [activeProof, setActiveProof] = useState("overview")
   const [runningCommand, setRunningCommand] = useState<string | null>(null)
@@ -507,66 +811,65 @@ export default function ValorDashboard() {
     )
   }
 
-  const SystemOverview = () => (
-    <div className="space-y-6">
-      <Card className="border-primary/20 bg-gradient-to-br from-card to-card/50 valor-neural-shadow">
-        <CardHeader>
-          <CardTitle className="text-xl font-semibold valor-fractal-text">Proof Interconnectivity</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="mb-6 text-muted-foreground valor-text-base">
-            This diagram illustrates the logical flow and dependencies within the stack. Foundational proofs like PQ
-            Cryptography and the TLA+ Spec underpin verification scripts and on-chain components.
-          </p>
-          <div className="space-y-4">
-            <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow valor-text-sm">
-              A. PQ Cryptography & H. Verification Scripts
-            </div>
-            <div className="flex justify-center">
-              <span className="text-2xl text-primary valor-hologram" aria-hidden="true">
-                ↓
-              </span>
-            </div>
-            <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow valor-text-sm">
-              B. End-to-End Commitment Theorem (Four-Anchor)
-            </div>
-            <div className="flex justify-center">
-              <span className="text-2xl text-secondary valor-hologram" aria-hidden="true">
-                ↓
-              </span>
-            </div>
-            <div className="valor-responsive-grid">
-              <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow valor-text-sm">
-                D. TLA+ Spec
-              </div>
-              <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow valor-text-sm">
-                G. ZK Blueprint
-              </div>
-            </div>
-            <div className="flex justify-center">
-              <span className="text-2xl text-accent valor-hologram" aria-hidden="true">
-                ↓
-              </span>
-            </div>
-            <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow valor-text-sm">
-              E. On-Chain Consistency (Solidity)
-            </div>
-            <div className="flex justify-center">
-              <span className="text-2xl text-primary valor-hologram" aria-hidden="true">
-                ↓
-              </span>
-            </div>
-            <div className="valor-responsive-grid">
-              <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow valor-text-sm">
-                C. Thermal Stability Guard
-              </div>
-              <div className="text-center font-semibold p-3 bg-destructive/10 border border-destructive/30 rounded-md valor-neural-shadow valor-text-sm">
-                F. Collateral Safety Guard
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+  const MobileTableNavigation = () => (
+    <div className="md:hidden bg-card border-b border-border">
+      <div className="p-4">
+        <h3 className="text-sm font-semibold text-muted-foreground mb-3 valor-text-glow">VALOR Proof Components</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-max">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="text-left p-2 text-xs font-medium text-muted-foreground">Component</th>
+                <th className="text-left p-2 text-xs font-medium text-muted-foreground">Status</th>
+                <th className="text-left p-2 text-xs font-medium text-muted-foreground">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(proofData).map(([key, proof]) => {
+                const IconComponent = proof.icon
+                return (
+                  <tr
+                    key={key}
+                    className={`border-b border-border/50 ${activeProof === key ? "bg-primary/10" : "hover:bg-muted/50"} transition-colors`}
+                  >
+                    <td className="p-2">
+                      <button
+                        onClick={() => handleProofChange(key)}
+                        className="flex items-center gap-2 text-left w-full min-w-0 valor-focus-ring rounded p-1"
+                        aria-current={activeProof === key ? "page" : undefined}
+                      >
+                        <IconComponent className="h-4 w-4 flex-shrink-0 valor-hologram" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <div className="text-sm font-medium truncate valor-fractal-text">{proof.title}</div>
+                          <div className="text-xs text-muted-foreground truncate">{proof.category}</div>
+                        </div>
+                      </button>
+                    </td>
+                    <td className="p-2">{getStatusBadge(proof.status)}</td>
+                    <td className="p-2">
+                      {proof.command && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleRunCommand(key)}
+                          disabled={runningCommand === key}
+                          className="valor-button valor-focus-ring text-xs"
+                        >
+                          {runningCommand === key ? (
+                            <Loader2 className="h-3 w-3 animate-spin" />
+                          ) : (
+                            <Play className="h-3 w-3" />
+                          )}
+                        </Button>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   )
 
@@ -583,7 +886,7 @@ export default function ValorDashboard() {
           <div className="valor-mobile-overlay md:hidden" onClick={toggleMobileMenu} aria-hidden="true" />
         )}
 
-        <aside className={`valor-sidebar flex-shrink-0 ${mobileMenuOpen ? "mobile-open" : ""}`}>
+        <aside className={`valor-sidebar flex-shrink-0 hidden md:flex ${mobileMenuOpen ? "mobile-open" : ""}`}>
           <div className="p-6 border-b border-sidebar-border relative">
             <button
               className="valor-desktop-hidden absolute top-4 right-4 p-2 valor-focus-ring"
@@ -665,24 +968,28 @@ export default function ValorDashboard() {
         </aside>
 
         <main className="valor-main-content">
-          <div className="h-full flex flex-col">
-            <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-              <div className="valor-container flex items-center justify-between p-4 md:p-6">
+          <div className="h-full flex flex-col overflow-hidden">
+            <MobileTableNavigation />
+
+            <header className="border-b border-border bg-card/50 backdrop-blur-sm flex-shrink-0">
+              <div className="valor-container flex items-center justify-between p-3 md:p-4">
                 <button
-                  className="valor-mobile-hidden md:hidden p-2 valor-focus-ring"
+                  className="md:hidden p-2 valor-focus-ring flex-shrink-0"
                   onClick={toggleMobileMenu}
                   aria-label="Open navigation menu"
                   aria-expanded={mobileMenuOpen}
                 >
-                  <Menu className="h-6 w-6" />
+                  <Menu className="h-5 w-5" />
                 </button>
 
-                <div className="flex-1 md:flex-none">
-                  <h2 className="text-xl md:text-3xl font-bold valor-text-glow">{currentProof.title}</h2>
-                  <p className="text-muted-foreground mt-1 valor-text-sm md:valor-text-base">
+                <div className="flex-1 min-w-0 ml-2 md:ml-0">
+                  <h2 className="text-lg md:text-2xl lg:text-3xl font-bold valor-text-glow truncate">
+                    {currentProof.title}
+                  </h2>
+                  <p className="text-muted-foreground mt-1 text-sm md:text-base line-clamp-2">
                     {currentProof.description}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 md:gap-4 mt-2 text-xs md:text-sm text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-1 md:gap-2 mt-2 text-xs md:text-sm text-muted-foreground">
                     <span>VALOR Ai+ Platform</span>
                     <span className="valor-mobile-hidden">•</span>
                     <span>18fu.ai Ecosystem</span>
@@ -723,23 +1030,26 @@ export default function ValorDashboard() {
               </div>
             </header>
 
-            <ScrollArea className="flex-1">
-              <div id="main-content" className="valor-container p-4 md:p-8 valor-scroll-reveal" tabIndex={-1}>
+            <ScrollArea className="flex-1 overflow-auto">
+              <div id="main-content" className="valor-container p-3 md:p-6 lg:p-8 valor-scroll-reveal" tabIndex={-1}>
                 {activeProof === "overview" ? (
                   <SystemOverview />
                 ) : (
-                  <div className="space-y-8">
+                  <div className="space-y-6 md:space-y-8">
                     {currentProof.artifacts && (
                       <div className="valor-card">
-                        <CardHeader>
-                          <CardTitle className="flex items-center gap-2 valor-fractal-text">
-                            <FileText className="h-5 w-5 valor-hologram" aria-hidden="true" />
+                        <CardHeader className="p-4 md:p-6">
+                          <CardTitle className="flex items-center gap-2 valor-fractal-text text-base md:text-lg">
+                            <FileText
+                              className="h-4 w-4 md:h-5 md:w-5 valor-hologram flex-shrink-0"
+                              aria-hidden="true"
+                            />
                             Code Artifacts
                           </CardTitle>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="p-4 md:p-6">
                           <Tabs defaultValue={Object.keys(currentProof.artifacts)[0]}>
-                            <TabsList className="grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3 valor-neural-shadow">
+                            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 valor-neural-shadow gap-1">
                               {Object.keys(currentProof.artifacts).map((filename) => (
                                 <TabsTrigger
                                   key={filename}

@@ -76,20 +76,29 @@
 /* Added responsive container system with proper max-widths */
 .valor-container {
   width: 100%;
-  max-width: 1400px; /* Prevents excessive width on large screens */
+  max-width: 100vw; /* Prevents any horizontal overflow */
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 0.75rem;
+  box-sizing: border-box;
 }
 
 @media (min-width: 640px) {
   .valor-container {
-    padding: 0 1.5rem;
+    max-width: 95vw; /* Slightly constrained for desktop readability */
+    padding: 0 1rem;
   }
 }
 
 @media (min-width: 1024px) {
   .valor-container {
-    padding: 0 2rem;
+    max-width: 1200px; /* Maximum width for large screens */
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  header .valor-container {
+    padding: 0.75rem 1rem;
   }
 }
 
@@ -97,20 +106,22 @@
 .valor-responsive-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .valor-responsive-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
   }
 }
 
 @media (min-width: 1024px) {
   .valor-responsive-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
   }
 }
 
@@ -218,16 +229,19 @@
   flex: 1;
   overflow: hidden;
   width: 100%;
-  max-width: calc(100vw - 320px); /* Prevents horizontal overflow */
+  min-width: 0; /* Prevents flex item from overflowing */
+  display: flex;
+  flex-direction: column;
 }
 
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .valor-main-content {
-    max-width: 100vw;
+    width: calc(100vw - 320px);
+    max-width: calc(100vw - 320px);
   }
 }
 
-/* Enhanced card system with better spacing */
+/* Enhanced card system with proper mobile constraints */
 .valor-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -236,6 +250,12 @@
   width: 100%;
   max-width: 100%;
   overflow: hidden;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.valor-card * {
+  box-sizing: border-box;
 }
 
 /* Responsive terminal with proper scrolling */
@@ -447,5 +467,153 @@
   body {
     @apply bg-background text-foreground;
     font-family: system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Added mobile table navigation styles for Android compatibility */
+.valor-mobile-table {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+.valor-mobile-table table {
+  width: 100%;
+  min-width: 500px; /* Reduced minimum width for better mobile experience */
+  border-collapse: collapse;
+  table-layout: fixed; /* Better control over column widths */
+}
+
+.valor-mobile-table th,
+.valor-mobile-table td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.valor-mobile-table th {
+  background: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.valor-mobile-table tr {
+  transition: background-color 0.2s ease;
+}
+
+.valor-mobile-table tr:hover {
+  background: var(--muted) / 50;
+}
+
+.valor-mobile-table tr.active {
+  background: var(--primary) / 10;
+  border-left: 3px solid var(--primary);
+}
+
+.valor-mobile-table button {
+  min-height: 44px; /* ADA compliant touch target */
+  min-width: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.valor-mobile-table .component-button {
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.valor-mobile-table .component-button:hover {
+  background: var(--muted) / 30;
+}
+
+.valor-mobile-table .component-button:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  background: var(--muted) / 50;
+}
+
+/* Enhanced mobile scrollbar styling */
+.valor-mobile-table::-webkit-scrollbar {
+  height: 8px;
+}
+
+.valor-mobile-table::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+.valor-mobile-table::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+  box-shadow: 0 0 5px rgba(255, 107, 53, 0.3);
+}
+
+.valor-mobile-table::-webkit-scrollbar-thumb:hover {
+  background: var(--primary) / 80;
+}
+
+/* Enhanced responsive utilities for better mobile experience */
+@media (max-width: 767px) {
+  body {
+    overflow-x: hidden; /* Prevents horizontal scroll on mobile */
+  }
+
+  .valor-mobile-table {
+    margin: 0 -0.75rem; /* Extend to screen edges on mobile */
+    border-radius: 0;
+  }
+
+  .valor-mobile-table th:first-child,
+  .valor-mobile-table td:first-child {
+    min-width: 150px; /* Reduced for better mobile fit */
+    max-width: 150px;
+    word-wrap: break-word;
+  }
+
+  .valor-mobile-table th:nth-child(2),
+  .valor-mobile-table td:nth-child(2) {
+    min-width: 80px;
+    max-width: 80px;
+  }
+
+  .valor-mobile-table th:nth-child(3),
+  .valor-mobile-table td:nth-child(3) {
+    min-width: 60px;
+    max-width: 60px;
+  }
+
+  /* Better mobile content spacing */
+  .valor-container {
+    padding: 0 0.5rem;
+  }
+}
+
+/* Chrome-specific fixes for better rendering */
+@supports (-webkit-appearance: none) {
+  .valor-main-content {
+    -webkit-transform: translateZ(0); /* Forces hardware acceleration */
+  }
+
+  .valor-mobile-table {
+    -webkit-transform: translateZ(0);
   }
 }
