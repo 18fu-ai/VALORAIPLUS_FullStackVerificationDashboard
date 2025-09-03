@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* Removed problematic @import "tw-animate-css" that was causing parse error */
+
+:root {
+  /* Updated to VALOR Ai+ cyberpunk color scheme with orange/teal accents */
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #ff6b35;
+  --primary-foreground: #000000;
+  --secondary: #00d4aa;
+  --secondary-foreground: #000000;
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --accent: #8b5cf6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --input: #1a1a1a;
+  --ring: #ff6b35;
+  --radius: 0.625rem;
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff6b35;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #333333;
+  --sidebar-ring: #ff6b35;
+}
+
+/* Added VALOR branding styles with cyberpunk effects */
+.valor-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+.valor-button {
+  background: linear-gradient(135deg, var(--primary), #ff8c42);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.valor-button:hover {
+  box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+  transform: translateY(-1px);
+}
+
+.valor-terminal {
+  background: #000000;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  font-family: "Courier New", monospace;
+  box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);
+}
+
+.valor-sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--sidebar-border);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.valor-nav-item {
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.valor-nav-item.active {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+  box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+}
+
+.valor-text-glow {
+  color: var(--primary);
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+}
+
+.valor-hologram {
+  color: var(--secondary);
+  filter: drop-shadow(0 0 5px rgba(0, 212, 170, 0.6));
+}
+
+.valor-neural-shadow {
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+}
+
+.valor-fractal-text {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+
+.valor-quantum-border {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(45deg, var(--primary), var(--secondary)) border-box;
+}
+
+.valor-matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 212, 170, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.valor-scroll-reveal {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}
