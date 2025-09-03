@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import {
   Activity,
@@ -18,6 +17,8 @@ import {
   Play,
   Loader2,
   Terminal,
+  Menu,
+  X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -364,14 +365,52 @@ const Footer = () => (
       <div className="space-y-1">
         <div>
           🔗{" "}
-          <a href="https://18fu.ai" className="hover:text-primary transition-colors">
+          <a
+            href="https://18fu.ai"
+            className="hover:text-primary transition-colors valor-focus-ring"
+            aria-label="Visit 18fu.ai website"
+          >
             18fu.ai
           </a>
         </div>
         <div>
           💰{" "}
-          <a href="https://18fu.cash" className="hover:text-secondary transition-colors">
+          <a
+            href="https://18fu.cash"
+            className="hover:text-secondary transition-colors valor-focus-ring"
+            aria-label="Visit 18fu.cash website"
+          >
             18fu.cash
+          </a>
+        </div>
+        <div>
+          🏛️{" "}
+          <a
+            href="https://valoraiplus.com"
+            className="hover:text-accent transition-colors valor-focus-ring"
+            aria-label="Visit valoraiplus.com website"
+          >
+            valoraiplus.com
+          </a>
+        </div>
+        <div>
+          📜{" "}
+          <a
+            href="https://scrollkeeper-codex.org"
+            className="hover:text-primary transition-colors valor-focus-ring"
+            aria-label="Visit scrollkeeper-codex.org website"
+          >
+            scrollkeeper-codex.org
+          </a>
+        </div>
+        <div>
+          🔒{" "}
+          <a
+            href="https://skrollkeeper.org"
+            className="hover:text-secondary transition-colors valor-focus-ring"
+            aria-label="Visit skrollkeeper.org website"
+          >
+            skrollkeeper.org
           </a>
         </div>
       </div>
@@ -380,15 +419,29 @@ const Footer = () => (
     <div className="space-y-2">
       <div className="font-semibold text-sidebar-foreground/80 valor-fractal-text">Enterprise Partners</div>
       <div className="space-y-1">
-        <div>📚 That's Edutainment LLC</div>
-        <div>🏢 32D LLC</div>
-        <div>🎬 Don Adams Productions</div>
+        <div>📚 That's Edutainment LLC™</div>
+        <div>🏢 32D LLC™</div>
+        <div>🎬 Don Adams Productions™</div>
+      </div>
+    </div>
+
+    <div className="space-y-2">
+      <div className="font-semibold text-sidebar-foreground/80 valor-text-glow">Legal & IP Protection</div>
+      <div className="space-y-1">
+        <div>⚖️ Patents Pending - All Innovations</div>
+        <div>™ All Trademarks Registered</div>
+        <div>© IUP Copyrights Protected</div>
+        <div>🔐 Code Registry: VALOR-2024-001</div>
       </div>
     </div>
 
     <div className="pt-2 border-t border-sidebar-border">
       <div className="font-semibold text-sidebar-foreground/80">Contact</div>
-      <a href="mailto:donny@18fu.ai" className="hover:text-primary transition-colors valor-hologram">
+      <a
+        href="mailto:donny@18fu.ai"
+        className="hover:text-primary transition-colors valor-hologram valor-focus-ring"
+        aria-label="Send email to donny@18fu.ai"
+      >
         donny@18fu.ai
       </a>
     </div>
@@ -399,24 +452,40 @@ export default function ValorDashboard() {
   const [activeProof, setActiveProof] = useState("overview")
   const [runningCommand, setRunningCommand] = useState<string | null>(null)
   const [showOutput, setShowOutput] = useState<Record<string, boolean>>({})
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  console.log("[v0] Dashboard state:", { activeProof, runningCommand, showOutput, mobileMenuOpen })
 
   const currentProof = proofData[activeProof]
 
   const handleRunCommand = async (proofKey: string) => {
+    console.log("[v0] Running command for:", proofKey)
     setRunningCommand(proofKey)
     await new Promise((resolve) => setTimeout(resolve, 1500))
     setShowOutput((prev) => ({ ...prev, [proofKey]: true }))
     setRunningCommand(null)
+    console.log("[v0] Command completed for:", proofKey)
+  }
+
+  const toggleMobileMenu = () => {
+    console.log("[v0] Toggling mobile menu:", !mobileMenuOpen)
+    setMobileMenuOpen(!mobileMenuOpen)
+  }
+
+  const handleProofChange = (proofKey: string) => {
+    console.log("[v0] Changing active proof to:", proofKey)
+    setActiveProof(proofKey)
+    setMobileMenuOpen(false)
   }
 
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "verified":
-        return <CheckCircle className="h-4 w-4 text-secondary valor-hologram" />
+        return <CheckCircle className="h-4 w-4 text-secondary valor-hologram" aria-hidden="true" />
       case "pending":
-        return <AlertTriangle className="h-4 w-4 text-yellow-500 valor-hologram" />
+        return <AlertTriangle className="h-4 w-4 text-yellow-500 valor-hologram" aria-hidden="true" />
       case "error":
-        return <AlertTriangle className="h-4 w-4 text-destructive valor-hologram" />
+        return <AlertTriangle className="h-4 w-4 text-destructive valor-hologram" aria-hidden="true" />
       default:
         return null
     }
@@ -433,6 +502,7 @@ export default function ValorDashboard() {
       <Badge variant="outline" className={variants[status as keyof typeof variants]}>
         {getStatusIcon(status)}
         <span className="ml-1 capitalize valor-fractal-text">{status}</span>
+        <span className="valor-sr-only">Status: {status}</span>
       </Badge>
     )
   }
@@ -444,45 +514,53 @@ export default function ValorDashboard() {
           <CardTitle className="text-xl font-semibold valor-fractal-text">Proof Interconnectivity</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="mb-6 text-muted-foreground">
+          <p className="mb-6 text-muted-foreground valor-text-base">
             This diagram illustrates the logical flow and dependencies within the stack. Foundational proofs like PQ
             Cryptography and the TLA+ Spec underpin verification scripts and on-chain components.
           </p>
           <div className="space-y-4">
-            <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow">
+            <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow valor-text-sm">
               A. PQ Cryptography & H. Verification Scripts
             </div>
             <div className="flex justify-center">
-              <span className="text-2xl text-primary valor-hologram">↓</span>
+              <span className="text-2xl text-primary valor-hologram" aria-hidden="true">
+                ↓
+              </span>
             </div>
-            <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow">
+            <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow valor-text-sm">
               B. End-to-End Commitment Theorem (Four-Anchor)
             </div>
             <div className="flex justify-center">
-              <span className="text-2xl text-secondary valor-hologram">↓</span>
+              <span className="text-2xl text-secondary valor-hologram" aria-hidden="true">
+                ↓
+              </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow">
+            <div className="valor-responsive-grid">
+              <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow valor-text-sm">
                 D. TLA+ Spec
               </div>
-              <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow">
+              <div className="text-center font-semibold p-3 bg-accent/10 border border-accent/30 rounded-md valor-neural-shadow valor-text-sm">
                 G. ZK Blueprint
               </div>
             </div>
             <div className="flex justify-center">
-              <span className="text-2xl text-accent valor-hologram">↓</span>
+              <span className="text-2xl text-accent valor-hologram" aria-hidden="true">
+                ↓
+              </span>
             </div>
-            <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow">
+            <div className="text-center font-semibold p-3 bg-primary/10 border border-primary/30 rounded-md valor-neural-shadow valor-text-sm">
               E. On-Chain Consistency (Solidity)
             </div>
             <div className="flex justify-center">
-              <span className="text-2xl text-primary valor-hologram">↓</span>
+              <span className="text-2xl text-primary valor-hologram" aria-hidden="true">
+                ↓
+              </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow">
+            <div className="valor-responsive-grid">
+              <div className="text-center font-semibold p-3 bg-secondary/10 border border-secondary/30 rounded-md valor-neural-shadow valor-text-sm">
                 C. Thermal Stability Guard
               </div>
-              <div className="text-center font-semibold p-3 bg-destructive/10 border border-destructive/30 rounded-md valor-neural-shadow">
+              <div className="text-center font-semibold p-3 bg-destructive/10 border border-destructive/30 rounded-md valor-neural-shadow valor-text-sm">
                 F. Collateral Safety Guard
               </div>
             </div>
@@ -494,57 +572,86 @@ export default function ValorDashboard() {
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
-      <div className="valor-matrix-bg" />
+      <a href="#main-content" className="valor-skip-link valor-focus-ring">
+        Skip to main content
+      </a>
+
+      <div className="valor-matrix-bg" aria-hidden="true" />
 
       <div className="flex h-screen relative z-10">
-        {/* Sidebar */}
-        <aside className="w-80 valor-sidebar flex-shrink-0">
+        {mobileMenuOpen && (
+          <div className="valor-mobile-overlay md:hidden" onClick={toggleMobileMenu} aria-hidden="true" />
+        )}
+
+        <aside className={`valor-sidebar flex-shrink-0 ${mobileMenuOpen ? "mobile-open" : ""}`}>
           <div className="p-6 border-b border-sidebar-border relative">
+            <button
+              className="valor-desktop-hidden absolute top-4 right-4 p-2 valor-focus-ring"
+              onClick={toggleMobileMenu}
+              aria-label="Close navigation menu"
+            >
+              <X className="h-6 w-6" />
+            </button>
+
             <h1 className="text-2xl font-bold tracking-tight text-sidebar-foreground valor-text-glow">
               VALOR Ai+ Stack
             </h1>
             <p className="text-sm text-sidebar-foreground/70 mt-1">Interactive Verification Dashboard</p>
             <p className="text-xs text-sidebar-foreground/50 mt-1">Powered by 18fu.ai & 18fu.cash</p>
-            <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-1 h-16 bg-gradient-to-b from-primary via-secondary to-accent valor-hologram rounded-full" />
+            <div
+              className="absolute -right-2 top-1/2 -translate-y-1/2 w-1 h-16 bg-gradient-to-b from-primary via-secondary to-accent valor-hologram rounded-full"
+              aria-hidden="true"
+            />
           </div>
 
           <ScrollArea className="h-[calc(100vh-120px)]">
-            <nav className="p-4 space-y-2">
-              <button
-                className={`valor-nav-item w-full justify-start h-auto p-3 font-medium text-left transition-all duration-300 ${
+            <nav className="p-4 space-y-2" role="navigation" aria-label="Main navigation">
+              <Button
+                onClick={() => {
+                  console.log("[v0] Overview button clicked")
+                  handleProofChange("overview")
+                }}
+                className={`valor-nav-item w-full justify-start h-auto p-3 font-medium text-left transition-all duration-300 valor-focus-ring ${
                   activeProof === "overview" ? "active valor-neural-shadow" : "hover:valor-quantum-border"
                 }`}
-                onClick={() => setActiveProof("overview")}
+                variant="ghost"
+                aria-current={activeProof === "overview" ? "page" : undefined}
               >
-                <Activity className="mr-3 h-4 w-4 valor-hologram" />
+                <Activity className="mr-3 h-4 w-4 valor-hologram" aria-hidden="true" />
                 <div className="text-left">
                   <div className="valor-fractal-text">System Overview</div>
                 </div>
-              </button>
+              </Button>
 
               <div className="pt-4">
                 <h3 className="px-3 pb-2 text-xs font-semibold text-sidebar-foreground/50 uppercase tracking-wider valor-text-glow">
                   Core Proofs (A-H)
                 </h3>
-                <div className="space-y-1">
+                <div className="space-y-1" role="list">
                   {Object.entries(proofData)
                     .filter(([key]) => key !== "overview")
                     .map(([key, proof]) => {
                       const IconComponent = proof.icon
                       return (
-                        <button
+                        <Button
                           key={key}
-                          className={`valor-nav-item w-full justify-start h-auto p-3 font-medium text-left transition-all duration-300 ${
+                          onClick={() => {
+                            console.log("[v0] Proof button clicked:", key)
+                            handleProofChange(key)
+                          }}
+                          className={`valor-nav-item w-full justify-start h-auto p-3 font-medium text-left transition-all duration-300 valor-focus-ring ${
                             activeProof === key ? "active valor-neural-shadow" : "hover:valor-quantum-border"
                           }`}
-                          onClick={() => setActiveProof(key)}
+                          variant="ghost"
+                          aria-current={activeProof === key ? "page" : undefined}
+                          role="listitem"
                         >
-                          <IconComponent className="mr-3 h-4 w-4 flex-shrink-0 valor-hologram" />
+                          <IconComponent className="mr-3 h-4 w-4 flex-shrink-0 valor-hologram" aria-hidden="true" />
                           <div className="text-left flex-1 min-w-0">
                             <div className="truncate valor-fractal-text">{proof.title}</div>
                             <div className="text-xs text-muted-foreground mt-1">{getStatusBadge(proof.status)}</div>
                           </div>
-                        </button>
+                        </Button>
                       )
                     })}
                 </div>
@@ -557,19 +664,29 @@ export default function ValorDashboard() {
           </ScrollArea>
         </aside>
 
-        {/* Main Content */}
-        <main className="flex-1 overflow-hidden">
+        <main className="valor-main-content">
           <div className="h-full flex flex-col">
             <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-              <div className="flex items-center justify-between p-6">
-                <div>
-                  <h2 className="text-3xl font-bold valor-text-glow">{currentProof.title}</h2>
-                  <p className="text-muted-foreground mt-1">{currentProof.description}</p>
-                  <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
+              <div className="valor-container flex items-center justify-between p-4 md:p-6">
+                <button
+                  className="valor-mobile-hidden md:hidden p-2 valor-focus-ring"
+                  onClick={toggleMobileMenu}
+                  aria-label="Open navigation menu"
+                  aria-expanded={mobileMenuOpen}
+                >
+                  <Menu className="h-6 w-6" />
+                </button>
+
+                <div className="flex-1 md:flex-none">
+                  <h2 className="text-xl md:text-3xl font-bold valor-text-glow">{currentProof.title}</h2>
+                  <p className="text-muted-foreground mt-1 valor-text-sm md:valor-text-base">
+                    {currentProof.description}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 md:gap-4 mt-2 text-xs md:text-sm text-muted-foreground">
                     <span>VALOR Ai+ Platform</span>
-                    <span>•</span>
+                    <span className="valor-mobile-hidden">•</span>
                     <span>18fu.ai Ecosystem</span>
-                    <span>•</span>
+                    <span className="valor-mobile-hidden">•</span>
                     <span>Enterprise Grade Security</span>
                   </div>
                 </div>
@@ -577,39 +694,46 @@ export default function ValorDashboard() {
                   {getStatusBadge(currentProof.status)}
                   {currentProof.command && (
                     <Button
-                      onClick={() => handleRunCommand(activeProof)}
+                      onClick={() => {
+                        console.log("[v0] Execute button clicked for:", activeProof)
+                        handleRunCommand(activeProof)
+                      }}
                       disabled={runningCommand === activeProof}
-                      className="valor-button"
+                      className="valor-button valor-focus-ring"
+                      aria-describedby={`execute-${activeProof}-desc`}
                     >
                       {runningCommand === activeProof ? (
                         <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin valor-hologram" />
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin valor-hologram" aria-hidden="true" />
+                          <span className="valor-sr-only">Running verification for {currentProof.title}</span>
                           Running...
                         </>
                       ) : (
                         <>
-                          <Play className="mr-2 h-4 w-4 valor-hologram" />
+                          <Play className="mr-2 h-4 w-4 valor-hologram" aria-hidden="true" />
                           Execute Proof
                         </>
                       )}
                     </Button>
                   )}
+                  <div id={`execute-${activeProof}-desc`} className="valor-sr-only">
+                    Execute verification script for {currentProof.title}
+                  </div>
                 </div>
               </div>
             </header>
 
             <ScrollArea className="flex-1">
-              <div className="p-8 max-w-6xl valor-scroll-reveal">
+              <div id="main-content" className="valor-container p-4 md:p-8 valor-scroll-reveal" tabIndex={-1}>
                 {activeProof === "overview" ? (
                   <SystemOverview />
                 ) : (
                   <div className="space-y-8">
-                    {/* Artifacts */}
                     {currentProof.artifacts && (
                       <div className="valor-card">
                         <CardHeader>
                           <CardTitle className="flex items-center gap-2 valor-fractal-text">
-                            <FileText className="h-5 w-5 valor-hologram" />
+                            <FileText className="h-5 w-5 valor-hologram" aria-hidden="true" />
                             Code Artifacts
                           </CardTitle>
                         </CardHeader>
@@ -617,14 +741,22 @@ export default function ValorDashboard() {
                           <Tabs defaultValue={Object.keys(currentProof.artifacts)[0]}>
                             <TabsList className="grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3 valor-neural-shadow">
                               {Object.keys(currentProof.artifacts).map((filename) => (
-                                <TabsTrigger key={filename} value={filename} className="font-mono text-xs valor-button">
+                                <TabsTrigger
+                                  key={filename}
+                                  value={filename}
+                                  className="font-mono text-xs valor-button valor-focus-ring"
+                                >
                                   {filename}
                                 </TabsTrigger>
                               ))}
                             </TabsList>
                             {Object.entries(currentProof.artifacts).map(([filename, content]) => (
                               <TabsContent key={filename} value={filename} className="mt-4">
-                                <div className="valor-terminal p-4 max-h-96 overflow-y-auto">
+                                <div
+                                  className="valor-terminal p-4 max-h-96 overflow-y-auto"
+                                  role="region"
+                                  aria-label={`Code for ${filename}`}
+                                >
                                   <pre className="font-mono text-sm text-foreground whitespace-pre-wrap">
                                     <code>{content}</code>
                                   </pre>
@@ -636,55 +768,81 @@ export default function ValorDashboard() {
                       </div>
                     )}
 
-                    {/* Terminal */}
                     {currentProof.command && (
                       <div className="valor-card">
                         <CardHeader>
                           <CardTitle className="flex items-center gap-2 valor-fractal-text">
-                            <Terminal className="h-5 w-5 valor-hologram" />
+                            <Terminal className="h-5 w-5 valor-hologram" aria-hidden="true" />
                             Run Verification
                           </CardTitle>
                         </CardHeader>
                         <CardContent>
-                          <div className="valor-terminal p-6 font-mono">
+                          <div className="valor-terminal p-6 font-mono" role="region" aria-label="Terminal output">
                             <div className="flex items-center gap-2 pb-4 mb-4 border-b border-border">
-                              <div className="w-3 h-3 rounded-full bg-destructive valor-hologram"></div>
-                              <div className="w-3 h-3 rounded-full bg-yellow-500 valor-hologram"></div>
-                              <div className="w-3 h-3 rounded-full bg-secondary valor-hologram"></div>
+                              <div
+                                className="w-3 h-3 rounded-full bg-destructive valor-hologram"
+                                aria-hidden="true"
+                              ></div>
+                              <div
+                                className="w-3 h-3 rounded-full bg-yellow-500 valor-hologram"
+                                aria-hidden="true"
+                              ></div>
+                              <div
+                                className="w-3 h-3 rounded-full bg-secondary valor-hologram"
+                                aria-hidden="true"
+                              ></div>
                               <span className="ml-2 text-xs text-muted-foreground valor-text-glow">valor-terminal</span>
                             </div>
 
                             <div className="space-y-4">
                               <div className="flex items-center gap-2">
-                                <span className="text-muted-foreground">$</span>
+                                <span className="text-muted-foreground" aria-hidden="true">
+                                  $
+                                </span>
                                 <span className="text-primary valor-fractal-text">{currentProof.command}</span>
                               </div>
 
                               {showOutput[activeProof] && currentProof.output && (
-                                <div className="text-secondary whitespace-pre-wrap text-sm leading-relaxed animate-in fade-in duration-500 valor-hologram">
+                                <div
+                                  className="text-secondary whitespace-pre-wrap text-sm leading-relaxed animate-in fade-in duration-500 valor-hologram"
+                                  role="log"
+                                  aria-live="polite"
+                                  aria-label="Command output"
+                                >
                                   {currentProof.output}
                                 </div>
                               )}
                             </div>
 
                             <div className="flex justify-end mt-6">
-                              <button
-                                onClick={() => handleRunCommand(activeProof)}
+                              <Button
+                                onClick={() => {
+                                  console.log("[v0] Terminal run button clicked for:", activeProof)
+                                  handleRunCommand(activeProof)
+                                }}
                                 disabled={runningCommand === activeProof}
-                                className="valor-button valor-neural-shadow"
+                                className="valor-button valor-neural-shadow valor-focus-ring"
+                                aria-describedby={`run-${activeProof}-desc`}
                               >
                                 {runningCommand === activeProof ? (
                                   <>
-                                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2 valor-hologram"></div>
+                                    <div
+                                      className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2 valor-hologram"
+                                      aria-hidden="true"
+                                    ></div>
                                     <span className="valor-fractal-text">Running...</span>
+                                    <span className="valor-sr-only">Running verification for {currentProof.title}</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Play className="mr-2 h-4 w-4 valor-hologram" />
+                                    <Play className="mr-2 h-4 w-4 valor-hologram" aria-hidden="true" />
                                     <span className="valor-fractal-text">Run Check</span>
                                   </>
                                 )}
-                              </button>
+                              </Button>
+                              <div id={`run-${activeProof}-desc`} className="valor-sr-only">
+                                Run verification check for {currentProof.title}
+                              </div>
                             </div>
                           </div>
                         </CardContent>
