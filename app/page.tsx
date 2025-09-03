@@ -982,69 +982,62 @@ export default function ValorDashboard() {
 
           {activeProof === "overview" ? (
             <div className="space-y-6">
-              <SystemOverview />
+              <div className="valor-quick-actions">
+                <div className="flex items-center gap-3 mb-6">
+                  <Zap className="h-6 w-6 text-orange-400" />
+                  <h2 className="text-2xl font-bold text-white">🚀 Developer Quick Actions</h2>
+                  <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">LIVE</Badge>
+                </div>
 
-              {/* Quick Actions Panel */}
-              <Card className="bg-slate-900/50 border-slate-700">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold text-white flex items-center gap-3">
-                    <Zap className="h-6 w-6 text-orange-400" />🚀 Quick Actions
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {/* Run All Validators */}
-                    <Button
-                      onClick={() => {
-                        Object.keys(proofData)
-                          .filter((key) => key !== "overview")
-                          .forEach((key, index) => {
-                            setTimeout(() => handleRunCommand(key, setRunningCommand, setShowOutput), index * 500)
-                          })
-                      }}
-                      className="bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500/30 h-auto p-4 flex-col gap-2"
-                    >
-                      <CheckCircle className="h-6 w-6" />
-                      <div className="text-center">
-                        <div className="font-semibold">🔧 Run All Validators</div>
-                        <div className="text-xs opacity-80">Execute all proof validations</div>
-                      </div>
-                    </Button>
-
-                    {/* Download All PDFs */}
-                    <Button
-                      onClick={() => {
-                        pdfResources.forEach((pdf, index) => {
-                          setTimeout(() => handlePdfDownload(pdf.url, pdf.title), index * 200)
+                <div className="valor-quick-action-grid">
+                  {/* Run All Validators */}
+                  <div
+                    className="valor-quick-action-card"
+                    onClick={() => {
+                      Object.keys(proofData)
+                        .filter((key) => key !== "overview")
+                        .forEach((key, index) => {
+                          setTimeout(() => handleRunCommand(key, setRunningCommand, setShowOutput), index * 500)
                         })
-                      }}
-                      className="bg-blue-500/20 text-blue-400 border border-blue-500/30 hover:bg-blue-500/30 h-auto p-4 flex-col gap-2"
-                    >
-                      <Download className="h-6 w-6" />
-                      <div className="text-center">
-                        <div className="font-semibold">📄 Download All Docs</div>
-                        <div className="text-xs opacity-80">Get complete documentation</div>
-                      </div>
-                    </Button>
-
-                    {/* Open All Links */}
-                    <Button
-                      onClick={() => {
-                        Object.entries(externalLinks).forEach(([name, url], index) => {
-                          setTimeout(() => handleExternalLink(url, name), index * 300)
-                        })
-                      }}
-                      className="bg-purple-500/20 text-purple-400 border border-purple-500/30 hover:bg-purple-500/30 h-auto p-4 flex-col gap-2"
-                    >
-                      <Activity className="h-6 w-6" />
-                      <div className="text-center">
-                        <div className="font-semibold">🔗 Open All Platforms</div>
-                        <div className="text-xs opacity-80">Access VALOR ecosystem</div>
-                      </div>
-                    </Button>
+                    }}
+                  >
+                    <CheckCircle className="h-8 w-8 text-green-400 mb-3" />
+                    <div className="font-bold text-green-400 mb-2">🔧 Execute All Proofs</div>
+                    <div className="text-sm text-slate-400">Run complete validation suite</div>
                   </div>
-                </CardContent>
-              </Card>
+
+                  {/* Download Documentation */}
+                  <div
+                    className="valor-quick-action-card"
+                    onClick={() => {
+                      pdfResources.forEach((pdf, index) => {
+                        setTimeout(() => handlePdfDownload(pdf.url, pdf.title), index * 200)
+                      })
+                    }}
+                  >
+                    <Download className="h-8 w-8 text-blue-400 mb-3" />
+                    <div className="font-bold text-blue-400 mb-2">📚 Get Documentation</div>
+                    <div className="text-sm text-slate-400">Download all technical docs</div>
+                  </div>
+
+                  {/* Access Platforms */}
+                  <div
+                    className="valor-quick-action-card"
+                    onClick={() => {
+                      Object.entries(externalLinks).forEach(([name, url], index) => {
+                        setTimeout(() => handleExternalLink(url, name), index * 300)
+                      })
+                    }}
+                  >
+                    <Activity className="h-8 w-8 text-purple-400 mb-3" />
+                    <div className="font-bold text-purple-400 mb-2">🌐 Open Ecosystem</div>
+                    <div className="text-sm text-slate-400">Access all VALOR platforms</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* System Overview */}
+              <SystemOverview />
             </div>
           ) : (
             <div className="space-y-6">
@@ -1089,60 +1082,65 @@ export default function ValorDashboard() {
                 </CardHeader>
 
                 <CardContent className="space-y-6">
-                  {/* Interactive Validator Section */}
                   {currentProof.command && (
-                    <div className="space-y-4">
-                      <div className="bg-gradient-to-r from-orange-500/10 via-orange-500/5 to-transparent border border-orange-500/20 rounded-lg p-4">
-                        <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2">
-                          🔧 Interactive Proof Validator
-                          <Badge variant="outline" className="bg-orange-500/10 text-orange-400 border-orange-500/30">
-                            LIVE
-                          </Badge>
+                    <div className="valor-proof-validator">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-bold text-green-400 flex items-center gap-2">
+                          🔧 Interactive Proof Engine
+                          <Badge className="bg-green-500/20 text-green-400 border-green-500/30">A-H VALIDATOR</Badge>
                         </h3>
-                        <p className="text-sm text-slate-400 mb-3">
-                          Execute real-time verification for this proof component
-                        </p>
-                        <Button
+                        <Badge variant="outline" className="text-xs text-slate-400 border-slate-600">
+                          {currentProof.category.toUpperCase()}
+                        </Badge>
+                      </div>
+
+                      <p className="text-sm text-slate-400 mb-4">
+                        🚀 Execute real-time cryptographic verification for this proof component
+                      </p>
+
+                      <div className="space-y-4">
+                        <button
                           onClick={() => handleRunCommand(activeProof, setRunningCommand, setShowOutput)}
                           disabled={runningCommand === activeProof}
-                          className="bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:bg-orange-500/30"
-                          size="sm"
+                          className="valor-validator-button w-full"
                         >
                           {runningCommand === activeProof ? (
                             <>
-                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2" />🔄
-                              Running Validation...
+                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current" />🔄
+                              Executing Validation...
                             </>
                           ) : (
                             <>
-                              <Zap className="h-4 w-4 mr-2" />🚀 Run Interactive Validator
+                              <Zap className="h-4 w-4" />⚡ Run Proof Validator
                             </>
                           )}
-                        </Button>
-                      </div>
+                        </button>
 
-                      {/* Command Display */}
-                      <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
-                        <h4 className="font-medium text-sm mb-2 text-slate-300 flex items-center gap-2">
-                          💻 Validation Command
-                        </h4>
-                        <code className="text-sm font-mono bg-slate-950/50 px-3 py-2 rounded border border-slate-700 block text-slate-300">
-                          {currentProof.command}
-                        </code>
-                      </div>
-
-                      {/* Output Display */}
-                      {showOutput[activeProof] && currentProof.output && (
-                        <div className="bg-slate-900/50 border border-green-500/20 rounded-lg p-4">
-                          <h4 className="font-medium text-sm mb-3 text-green-400 flex items-center gap-2">
-                            📊 Validation Results
-                            <Badge className="bg-green-500/20 text-green-400 border-green-500/30">SUCCESS</Badge>
+                        {/* Command Display */}
+                        <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
+                          <h4 className="font-medium text-sm mb-2 text-slate-300 flex items-center gap-2">
+                            💻 Validation Command
                           </h4>
-                          <pre className="text-sm font-mono whitespace-pre-wrap text-green-300/90 leading-relaxed">
-                            {currentProof.output}
-                          </pre>
+                          <code className="text-sm font-mono bg-slate-950/50 px-3 py-2 rounded border border-slate-700 block text-slate-300 overflow-x-auto">
+                            {currentProof.command}
+                          </code>
                         </div>
-                      )}
+
+                        {/* Enhanced Output Display */}
+                        {showOutput[activeProof] && currentProof.output && (
+                          <div className="valor-terminal-output">
+                            <div className="valor-terminal-header">
+                              <div className="valor-terminal-dot red"></div>
+                              <div className="valor-terminal-dot yellow"></div>
+                              <div className="valor-terminal-dot green"></div>
+                              <span className="text-green-400 font-mono text-sm ml-2">valor-terminal</span>
+                            </div>
+                            <div className="p-4">
+                              <pre className="text-green-300/90 leading-relaxed">{currentProof.output}</pre>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   )}
 
