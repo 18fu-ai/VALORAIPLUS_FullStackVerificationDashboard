@@ -173,7 +173,7 @@
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
   width: 100%;
   max-width: 320px;
-  z-index: 30; /* Proper z-index for sidebar */
+  z-index: 100; /* Highest z-index to ensure menu is always on top */
 }
 
 @media (max-width: 768px) {
@@ -182,7 +182,7 @@
     top: 0;
     left: -100%;
     height: 100vh;
-    z-index: 50; /* Higher z-index for mobile overlay */
+    z-index: 200; /* Even higher z-index for mobile overlay */
     transition: left 0.3s ease;
     width: 280px;
   }
@@ -198,7 +198,7 @@
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.5);
-    z-index: 40; /* Below sidebar but above content */
+    z-index: 150; /* Below sidebar but above all content */
   }
 }
 
@@ -211,7 +211,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  z-index: 10; /* Base z-index for main content */
+  z-index: 1; /* Base z-index for main content, well below sidebar */
 }
 
 @media (min-width: 768px) {
@@ -231,7 +231,7 @@
   max-width: 100vw;
   box-sizing: border-box;
   position: relative;
-  z-index: 20; /* Above main content but below sidebar */
+  z-index: 5; /* Lowered z-index to be below sidebar menu */
   margin: 0;
   padding: 0;
 }
@@ -239,7 +239,7 @@
 .valor-mobile-table table {
   width: 100%;
   min-width: 500px;
-  border-collapse: separate; /* Changed to separate for better border control */
+  border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
   position: relative;
@@ -251,7 +251,7 @@
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
-  position: relative; /* Ensures proper stacking */
+  position: relative;
 }
 
 .valor-mobile-table th {
@@ -262,7 +262,7 @@
   letter-spacing: 0.5px;
   position: sticky;
   top: 0;
-  z-index: 25; /* Above table content but below sidebar */
+  z-index: 6; /* Lower than sidebar but sticky within table */
 }
 
 /* Fixed card positioning to prevent overlays with tables */
@@ -275,9 +275,9 @@
   max-width: 100%;
   overflow: hidden;
   box-sizing: border-box;
-  margin: 0 0 1rem 0; /* Added bottom margin to prevent overlap */
+  margin: 0 0 1rem 0;
   position: relative;
-  z-index: 15; /* Above main content but below tables */
+  z-index: 2; /* Above main content but well below sidebar */
 }
 
 .valor-card * {
@@ -294,8 +294,8 @@
   overflow-x: auto;
   max-width: 100%;
   position: relative;
-  z-index: 16; /* Slightly above cards */
-  margin: 0.5rem 0; /* Proper spacing to prevent overlaps */
+  z-index: 3; /* Slightly above cards but below sidebar */
+  margin: 0.5rem 0;
 }
 
 /* Enhanced responsive spacing to prevent element overlaps */
@@ -531,7 +531,7 @@
   max-width: 100vw;
   box-sizing: border-box;
   position: relative;
-  z-index: 20; /* Above main content but below sidebar */
+  z-index: 5; /* Lowered z-index to be below sidebar menu */
   margin: 0;
   padding: 0;
 }
@@ -560,7 +560,7 @@
   letter-spacing: 0.5px;
   position: sticky;
   top: 0;
-  z-index: 25; /* Above table content but below sidebar */
+  z-index: 6; /* Lower than sidebar but sticky within table */
 }
 
 .valor-mobile-table tr {
