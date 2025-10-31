@@ -70,7 +70,7 @@ class QuantumTreasuryKernel:
         # REVENUE STREAM CONFIGURATION
         self.revenue_streams = {
             "quantum_financial_warfare": {
-                "flow_rate": 515200000,  # $515.2M per hour
+                "flow_rate": 100000,  # $100K per hour EMERGENCY CAP
                 "holding_tank": "tank_alpha",
                 "status": "POURING",
                 "faucet_open": True
