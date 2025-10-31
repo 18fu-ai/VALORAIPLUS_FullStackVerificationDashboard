@@ -140,7 +140,7 @@ export default function SystemOverview() {
         <CardHeader>
           <CardTitle className="text-3xl font-bold valor-fractal-text flex items-center gap-3">
             <Activity className="h-8 w-8 valor-hologram text-primary" />
-            VALOR Proof Stack Overview
+            Valor Ai+//e Proof Stack Overview
           </CardTitle>
           <p className="text-muted-foreground text-lg">
             Comprehensive verification system ensuring end-to-end security, integrity, and stability through eight

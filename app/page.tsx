@@ -26,6 +26,9 @@ import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import SystemOverview from "@/components/SystemOverview"
+import TreasuryDashboard from "@/components/TreasuryDashboard"
+import TradingCharts from "@/components/TradingCharts"
+import TokenAudit from "@/components/TokenAudit"
 
 interface ProofData {
   title: string
@@ -42,7 +45,7 @@ const proofData: Record<string, ProofData> = {
   overview: {
     title: "🔍 System Overview",
     description:
-      "The VALOR Proof Stack provides end-to-end guarantees for system integrity, security, and stability through eight interconnected verification components.",
+      "The Valor Ai+//e Proof Stack provides end-to-end guarantees for system integrity, security, and stability through eight interconnected verification components.",
     icon: Activity,
     status: "verified",
     category: "system",
@@ -518,27 +521,20 @@ const handleExternalLink = (url: string, linkName: string) => {
   document.body.appendChild(loadingToast)
 
   try {
-    const newWindow = window.open(url, "_blank", "noopener,noreferrer")
-
-    if (newWindow) {
-      loadingToast.className =
-        "fixed top-4 right-4 bg-green-500/20 border border-green-500/30 text-green-400 px-4 py-2 rounded-lg z-50"
-      loadingToast.textContent = `✅ Opened ${linkName} in new tab`
-    } else {
-      throw new Error("Popup blocked")
-    }
+    // Use direct navigation instead of window.open to avoid popup blockers
+    window.location.href = url
   } catch (error) {
     console.error("[v0] External link error:", error)
     loadingToast.className =
       "fixed top-4 right-4 bg-red-500/20 border border-red-500/30 text-red-400 px-4 py-2 rounded-lg z-50"
     loadingToast.textContent = `❌ Failed to open ${linkName}`
-  }
 
-  setTimeout(() => {
-    if (document.body.contains(loadingToast)) {
-      document.body.removeChild(loadingToast)
-    }
-  }, 2000)
+    setTimeout(() => {
+      if (document.body.contains(loadingToast)) {
+        document.body.removeChild(loadingToast)
+      }
+    }, 2000)
+  }
 }
 
 const InfoSection = () => (
@@ -547,7 +543,7 @@ const InfoSection = () => (
       <CardHeader>
         <CardTitle className="text-2xl font-semibold valor-fractal-text flex items-center gap-3">
           <Shield className="h-8 w-8 valor-hologram text-primary" />
-          VALOR Ai+ Technology Stack
+          Valor Ai+//e Token Exchange Network Technology Stack
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -568,53 +564,63 @@ const InfoSection = () => (
             <h3 className="font-semibold text-secondary valor-text-glow">Platform Domains</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button
-                  onClick={() => handleExternalLink(externalLinks.valoraiplus, "VALOR Ai+ Main Platform")}
+                <a
+                  href={externalLinks.valoraiplus}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-primary hover:text-primary/80 transition-colors valor-focus-ring underline cursor-pointer"
                   aria-label="Visit VALOR Ai+ main platform"
                 >
                   valoraiplus.com
-                </button>{" "}
+                </a>{" "}
                 - Main Platform
               </li>
               <li>
-                <button
-                  onClick={() => handleExternalLink(externalLinks.eighteenfu_ai, "18fu.ai AI Development")}
+                <a
+                  href={externalLinks.eighteenfu_ai}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-secondary hover:text-secondary/80 transition-colors valor-focus-ring underline cursor-pointer"
                   aria-label="Visit 18fu.ai AI development platform"
                 >
                   18fu.ai
-                </button>{" "}
+                </a>{" "}
                 - AI Development
               </li>
               <li>
-                <button
-                  onClick={() => handleExternalLink(externalLinks.eighteenfu_cash, "18fu.cash Financial Systems")}
+                <a
+                  href={externalLinks.eighteenfu_cash}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-accent hover:text-accent/80 transition-colors valor-focus-ring underline cursor-pointer"
                   aria-label="Visit 18fu.cash financial systems"
                 >
                   18fu.cash
-                </button>{" "}
+                </a>{" "}
                 - Financial Systems
               </li>
               <li>
-                <button
-                  onClick={() => handleExternalLink(externalLinks.scrollkeeper, "ScrollKeeper Documentation")}
+                <a
+                  href={externalLinks.scrollkeeper}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-primary hover:text-primary/80 transition-colors valor-focus-ring underline cursor-pointer"
                   aria-label="Visit ScrollKeeper documentation platform"
                 >
                   scrollkeeper-codex.org
-                </button>{" "}
+                </a>{" "}
                 - Documentation
               </li>
               <li>
-                <button
-                  onClick={() => handleExternalLink(externalLinks.skrollkeeper, "SkrollKeeper Security Archive")}
+                <a
+                  href={externalLinks.skrollkeeper}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-secondary hover:text-secondary/80 transition-colors valor-focus-ring underline cursor-pointer"
                   aria-label="Visit SkrollKeeper security archive"
                 >
                   skrollkeeper.org
-                </button>{" "}
+                </a>{" "}
                 - Security Archive
               </li>
             </ul>
@@ -630,13 +636,13 @@ const InfoSection = () => (
             <div className="pt-2 border-t border-border/30">
               <p className="text-xs text-muted-foreground">
                 Contact:{" "}
-                <button
-                  onClick={() => (window.location.href = "mailto:donny@18fu.ai")}
+                <a
+                  href="mailto:donny@18fu.ai"
                   className="text-primary hover:text-primary/80 valor-focus-ring underline cursor-pointer"
                   aria-label="Send email to donny@18fu.ai"
                 >
                   donny@18fu.ai
-                </button>
+                </a>
               </p>
             </div>
           </div>
@@ -717,53 +723,63 @@ const Footer = () => (
       <div className="space-y-1">
         <div>
           🔗{" "}
-          <button
-            onClick={() => handleExternalLink(externalLinks.eighteenfu_ai, "18fu.ai")}
+          <a
+            href={externalLinks.eighteenfu_ai}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-primary transition-colors valor-focus-ring underline cursor-pointer"
             aria-label="Visit 18fu.ai website"
           >
             18fu.ai
-          </button>
+          </a>
         </div>
         <div>
           💰{" "}
-          <button
-            onClick={() => handleExternalLink(externalLinks.eighteenfu_cash, "18fu.cash")}
+          <a
+            href={externalLinks.eighteenfu_cash}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-secondary transition-colors valor-focus-ring underline cursor-pointer"
             aria-label="Visit 18fu.cash website"
           >
             18fu.cash
-          </button>
+          </a>
         </div>
         <div>
           🏛️{" "}
-          <button
-            onClick={() => handleExternalLink(externalLinks.valoraiplus, "valoraiplus.com")}
+          <a
+            href={externalLinks.valoraiplus}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-accent transition-colors valor-focus-ring underline cursor-pointer"
             aria-label="Visit valoraiplus.com website"
           >
             valoraiplus.com
-          </button>
+          </a>
         </div>
         <div>
           📜{" "}
-          <button
-            onClick={() => handleExternalLink(externalLinks.scrollkeeper, "scrollkeeper-codex.org")}
+          <a
+            href={externalLinks.scrollkeeper}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-primary transition-colors valor-focus-ring underline cursor-pointer"
             aria-label="Visit scrollkeeper-codex.org website"
           >
             scrollkeeper-codex.org
-          </button>
+          </a>
         </div>
         <div>
           🔒{" "}
-          <button
-            onClick={() => handleExternalLink(externalLinks.skrollkeeper, "skrollkeeper.org")}
+          <a
+            href={externalLinks.skrollkeeper}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-secondary transition-colors valor-focus-ring underline cursor-pointer"
             aria-label="Visit skrollkeeper.org website"
           >
             skrollkeeper.org
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -789,13 +805,13 @@ const Footer = () => (
 
     <div className="pt-2 border-t border-sidebar-border">
       <div className="font-semibold text-sidebar-foreground/80">Contact</div>
-      <button
-        onClick={() => (window.location.href = "mailto:donny@18fu.ai")}
+      <a
+        href="mailto:donny@18fu.ai"
         className="hover:text-primary transition-colors valor-hologram valor-focus-ring underline cursor-pointer"
         aria-label="Send email to donny@18fu.ai"
       >
         donny@18fu.ai
-      </button>
+      </a>
     </div>
   </div>
 )
@@ -873,7 +889,7 @@ export default function ValorDashboard() {
             {/* Logo and Title */}
             <div className="flex items-center space-x-4">
               <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
-                VALOR Ai+
+                Valor Ai+//e Token Exchange Network ™️ ®️ ©️
               </div>
               <div className="hidden md:block text-slate-400 text-sm">Interactive Verification Dashboard</div>
             </div>
@@ -972,6 +988,12 @@ export default function ValorDashboard() {
             padding: `0 clamp(0.5rem, 2vw, 1rem)`,
           }}
         >
+          <div className="space-y-8 mb-8">
+            <TreasuryDashboard />
+            <TradingCharts />
+            <TokenAudit />
+          </div>
+
           <div className="mb-8">
             <div className="flex items-center gap-4 mb-4">
               <h1 className="text-3xl md:text-4xl font-bold text-white">{currentProof.title}</h1>
@@ -986,7 +1008,7 @@ export default function ValorDashboard() {
                 <div className="flex items-center gap-3 mb-6">
                   <Zap className="h-6 w-6 text-orange-400" />
                   <h2 className="text-2xl font-bold text-white">🚀 Developer Quick Actions</h2>
-                  <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">LIVE</Badge>
+                  <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">Valor Ai+//e LIVE</Badge>
                 </div>
 
                 <div className="valor-quick-action-grid">
@@ -1040,6 +1062,7 @@ export default function ValorDashboard() {
               <SystemOverview />
             </div>
           ) : (
+            // ... existing proof detail code ...
             <div className="space-y-6">
               {/* Status Banner */}
               <div className="bg-gradient-to-r from-green-500/10 via-green-500/5 to-transparent border border-green-500/20 rounded-lg p-6">

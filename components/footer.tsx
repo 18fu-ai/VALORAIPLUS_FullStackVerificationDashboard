@@ -7,7 +7,7 @@ export function ValorFooter() {
       <div className="p-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="space-y-2">
-            <h3 className="font-semibold text-primary valor-text-glow">VALOR Ai+ Platform</h3>
+            <h3 className="font-semibold text-primary valor-text-glow">Valor Ai+//e Token Exchange Network ™️ ®️ ©️</h3>
             <p className="text-sm text-muted-foreground">
               Revolutionary cryptographic verification system powered by mathematical precision and AI innovation.
             </p>
@@ -97,7 +97,7 @@ export function ValorFooter() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-muted-foreground">
             <div>
               <p className="font-semibold mb-2 text-primary valor-text-glow">Intellectual Property</p>
-              <p>© 2024 VALOR Ai+ Stack - All Rights Reserved</p>
+              <p>© 2025 Valor Ai+//e Token Exchange Network ™️ ®️ ©️ - All Rights Reserved</p>
               <p>⚖️ Patents Pending on All Core Technologies</p>
               <p>™ Trademarks Registered & Protected</p>
               <p>🔐 Code Registry: VALOR-2024-001</p>
