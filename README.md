@@ -1,30 +1,54 @@
-# Interactive verification dashboard
+# VALOR-AI Transcendent Docker Stack
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+This repository contains the complete Dockerized deployment for the VALORAIPLUS Quantum Sovereign Stack.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/18fu/v0-interactive-verification-dashboard)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/dsx0aD3e0NN)
+## Quickstart
 
-## Overview
+### Prerequisites
+- Docker
+- Docker Compose
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+### Execution
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository_url>
+    cd <repository_name>
+    ```
+2.  **Bootstrap the environment:**
+    The bootstrap script will create a new branch, commit the initial files, create a tag, and push to the remote repository.
+    ```bash
+    # (Optional) Review bootstrap script before running
+    chmod +x bootstrap_codex_ghost25.sh
+    ./bootstrap_codex_ghost25.sh
+    ```
+3.  **Deploy the stack:**
+    After the bootstrap PR is merged, pull the changes to `main` and run the deployment script.
+    ```bash
+    git checkout main
+    git pull origin main
+    chmod +x deploy-transcendent.sh
+    ./deploy-transcendent.sh
+    ```
 
-## Deployment
+## Verification
+After deployment, you can check the health of each service:
+- **Fortran Core Genesis:** `curl http://localhost:1969/genesis`
+- **Dashboard Health:** `curl http://localhost:8080/health`
+- **GI-5152 Relay:** `curl http://localhost:5152/health`
+- **Prometheus:** `curl http://localhost:9090/-/healthy`
+- **Grafana:** `curl http://localhost:3000/api/health`
 
-Your project is live at:
-
-**[https://vercel.com/18fu/v0-interactive-verification-dashboard](https://vercel.com/18fu/v0-interactive-verification-dashboard)**
-
-## Build your app
-
-Continue building your app on:
-
-**[https://v0.app/chat/projects/dsx0aD3e0NN](https://v0.app/chat/projects/dsx0aD3e0NN)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+## Blockchain Anchoring
+1.  **Generate Genesis Attestation:**
+    ```bash
+    chmod +x anchor-genesis.sh
+    ./anchor-genesis.sh
+    ```
+2.  **Anchor to Blockchains:**
+    This script will simulate anchoring and provide mock TXIDs.
+    ```bash
+    chmod +x scripts/anchor-opreturn-gi5152.sh
+    ./scripts/anchor-opreturn-gi5152.sh ./genesis.attestation.txt
+    ```
+3.  **Update Manifest:**
+    Manually update `deployment-manifest.json` with the real blockchain transaction IDs.

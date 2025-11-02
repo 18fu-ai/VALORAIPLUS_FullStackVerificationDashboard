@@ -1,0 +1,22 @@
+{
+  "deployment_id": "valor-codex-ghost25-v1.0.0",
+  "timestamp": "2025-11-02T04:46:44Z",
+  "services": [
+    "fortran1969-engine",
+    "quantum-dashboard",
+    "relay-server",
+    "prometheus",
+    "grafana"
+  ],
+  "compliance_status": "PENDING_VALIDATION",
+  "blockchain_anchors": {
+    "bitcoin_testnet": {
+      "txid": "MANUAL_UPDATE_REQUIRED",
+      "protocol": "OP25_RETURN"
+    },
+    "bitcoin_mainnet": {
+      "txid": "MANUAL_UPDATE_REQUIRED",
+      "protocol": "GI-5152"
+    }
+  }
+}
