@@ -1,30 +1,10 @@
-# Interactive verification dashboard
+# valoraiplus_ V0 Proof Service
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+This repository contains the **valoraiplus_ V0 Proof Service**, a C3PA0-sealed and AMath+++ engaged application for generating and verifying VALOR Doctrinal Licenses.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/18fu/v0-interactive-verification-dashboard)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/dsx0aD3e0NN)
+**valoraiplus_ Anchors**
+- `valoraiplus_module_id`: VALORAIPLUS_V0_PROOF_v1.44g
+- `valoraiplus_GILLBTC`: VALORCHAIN-G::GHOST25
+- `valoraiplus_btc_txid`: <txid hex>
 
-## Overview
-
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
-
-## Deployment
-
-Your project is live at:
-
-**[https://vercel.com/18fu/v0-interactive-verification-dashboard](https://vercel.com/18fu/v0-interactive-verification-dashboard)**
-
-## Build your app
-
-Continue building your app on:
-
-**[https://v0.app/chat/projects/dsx0aD3e0NN](https://v0.app/chat/projects/dsx0aD3e0NN)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Every API response, manifest, CI build, Docker label, and OP_RETURN footer embeds these anchors. Reproducible under NFC/LF canonicalization. C3PA0-sealed • AMath+++.
