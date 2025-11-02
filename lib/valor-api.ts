@@ -27,7 +27,7 @@ class ValorAPI {
       const data = await response.json()
       return data
     } catch (error) {
-      console.error("[v0] Valor API Error:", error)
+      console.error("[ValorAiScraper++] Valor API Error:", error)
       return {
         success: false,
         error: error instanceof Error ? error.message : "Unknown error",

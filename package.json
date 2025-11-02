@@ -1,5 +1,5 @@
 {
-  "name": "my-v0-project",
+  "name": "valoraiscraper-plus-plus",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -63,6 +63,7 @@
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.9",
+    "viem": "latest",
     "vue": "latest",
     "vue-router": "latest",
     "zod": "3.25.67"

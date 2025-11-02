@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { useState } from "react"
 import {
   Shield,
   Lock,
@@ -18,6 +19,7 @@ import {
   Globe,
   Database,
 } from "lucide-react"
+import AnalyticsDashboard from "@/components/AnalyticsDashboard"
 
 const systemMetrics = [
   {
@@ -101,7 +103,7 @@ const coreComponents = [
   },
   {
     id: "zkBlueprint",
-    title: "👁️ G. ZK Blueprint",
+    title: "👁️ final G.DG77.77X.sol",
     description: "🔐 Zero-knowledge proofs",
     icon: Eye,
     status: "verified",
@@ -133,6 +135,8 @@ const getStatusBadge = (status: string) => {
 }
 
 export default function SystemOverview() {
+  const [showAnalytics, setShowAnalytics] = useState(false)
+
   return (
     <div className="space-y-8">
       {/* System Status Header */}
@@ -279,9 +283,14 @@ export default function SystemOverview() {
               <FileText className="h-4 w-4 mr-2" />
               Generate Report
             </Button>
-            <Button variant="outline" className="valor-focus-ring bg-transparent" size="sm">
+            <Button
+              variant="outline"
+              className="valor-focus-ring bg-transparent"
+              size="sm"
+              onClick={() => setShowAnalytics(!showAnalytics)}
+            >
               <BarChart3 className="h-4 w-4 mr-2" />
-              View Analytics
+              {showAnalytics ? "Hide Analytics" : "View Analytics"}
             </Button>
             <Button variant="outline" className="valor-focus-ring bg-transparent" size="sm">
               <Database className="h-4 w-4 mr-2" />
@@ -290,6 +299,8 @@ export default function SystemOverview() {
           </div>
         </CardContent>
       </Card>
+
+      {showAnalytics && <AnalyticsDashboard />}
     </div>
   )
 }

@@ -17,7 +17,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Valor Ai+//e Token Exchange Network ™️ ®️ ©️ - Interactive Verification Dashboard",
   description: "Comprehensive cryptographic proof verification system with interactive dashboard",
-  generator: "v0.app",
+  generator: "ValorAiScraper++",
 }
 
 export default function RootLayout({

@@ -8,8 +8,8 @@ import { ChartContainer } from "@/components/ui/chart"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from "recharts"
 
 const auditMetrics = {
-  totalTokens: 8,
-  verifiedTokens: 8,
+  totalTokens: 25,
+  verifiedTokens: 25,
   totalTransactions: 15847,
   verifiedTransactions: 15846,
   failedTransactions: 1,

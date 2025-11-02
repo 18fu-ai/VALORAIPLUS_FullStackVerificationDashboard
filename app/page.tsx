@@ -19,6 +19,12 @@ import {
   Download,
   Zap,
   ChevronDown,
+  Monitor,
+  Smartphone,
+  Tablet,
+  BookOpen,
+  Rocket,
+  FileCheck,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -29,6 +35,24 @@ import SystemOverview from "@/components/SystemOverview"
 import TreasuryDashboard from "@/components/TreasuryDashboard"
 import TradingCharts from "@/components/TradingCharts"
 import TokenAudit from "@/components/TokenAudit"
+import ValorAiClawback from "@/components/ValorAiClawback"
+import AnalyticsDashboard from "@/components/AnalyticsDashboard"
+import DocumentationHub from "@/components/DocumentationHub"
+import { ContractDeployment } from "@/components/ContractDeployment"
+import { ContractInteraction } from "@/components/ContractInteraction"
+import { ContractMonitoring } from "@/components/ContractMonitoring"
+import { SaintPaulNodeAdmin } from "@/components/SaintPaulNodeAdmin"
+import TokenExplorer from "@/components/TokenExplorer"
+import GenesisConstants from "@/components/GenesisConstants"
+import { ValorCodex } from "@/components/ValorCodex"
+import { ProtocolPurity } from "@/components/ProtocolPurity"
+import { AzreiTripleLock } from "@/components/AzreiTripleLock"
+import { CommandCenter } from "@/components/CommandCenter" // Added CommandCenter import
+import { AnchorMonitor } from "@/components/AnchorMonitor"
+import { VGMUStatus } from "@/components/VGMUStatus"
+import { C3PA0Sentinel } from "@/components/C3PA0Sentinel" // Added C3PA0Sentinel import
+import { CryptographicRoots } from "@/components/CryptographicRoots" // Added CryptographicRoots import
+import { CanonicalizationDashboard } from "@/components/CanonicalizationDashboard" // Added CanonicalizationDashboard import
 
 interface ProofData {
   title: string
@@ -152,11 +176,11 @@ def check_lyapunov_stability(log_path, tmax, k, cth):
     icon: FileText,
     status: "verified",
     category: "formal",
-    command: "tlc -config FourAnchor_V0.cfg FourAnchor_V0.tla",
+    command: "tlc -config FourAnchor_ValorAiScraper.cfg FourAnchor_ValorAiScraper.tla",
     output:
       "🔍 TLC model checking...\n📊 States explored: 14\n🎯 Distinct states found: 5\n✅ No errors or invariant violations found\n\n🏆 TLA+ model checking complete. No violations detected",
     artifacts: {
-      "FourAnchor_V0.tla": `---- MODULE VALORAIPLUS_FourAnchor_V0 ----
+      "FourAnchor_ValorAiScraper.tla": `---- MODULE VALORAIPLUS_FourAnchor_ValorAiScraper ----
 EXTENDS Naturals, FiniteSets, TLC
 
 VARIABLES cid, ots, merkleRoot, ensTxt
@@ -261,7 +285,7 @@ def check_collateral_safety(snapshot_path, alpha, posterior_threshold=0.995):
     },
   },
   zkBlueprint: {
-    title: "👁️ G. ZK Blueprint",
+    title: "👁️ final G.DG77.77X.sol",
     description: "🔐 Zero-knowledge proof blueprint for Merkle tree inclusion using Circom R1CS constraints",
     icon: Eye,
     status: "verified",
@@ -368,7 +392,7 @@ if __name__ == "__main__":
 
 const pdfResources = [
   {
-    title: "VALOR Ai+ Technical Whitepaper",
+    title: "VALOR Ai Technical Whitepaper",
     description: "Complete technical specification and architecture overview",
     url: "/pdfs/valor-technical-whitepaper.pdf",
     category: "Technical Documentation",
@@ -414,7 +438,7 @@ const externalLinks = {
 }
 
 const handlePdfDownload = (pdfUrl: string, title: string) => {
-  console.log(`[v0] Downloading PDF: ${title}`)
+  console.log(`[ValorAiScraper++] Downloading PDF: ${title}`)
 
   // Show loading state
   const loadingToast = document.createElement("div")
@@ -498,7 +522,7 @@ startxref
         document.body.removeChild(loadingToast)
       }, 3000)
     } catch (error) {
-      console.error("[v0] PDF download error:", error)
+      console.error("[ValorAiScraper++] PDF download error:", error)
       loadingToast.className =
         "fixed top-4 right-4 bg-red-500/20 border border-red-500/30 text-red-400 px-4 py-2 rounded-lg z-50"
       loadingToast.textContent = `❌ Failed to download ${title}`
@@ -511,7 +535,7 @@ startxref
 }
 
 const handleExternalLink = (url: string, linkName: string) => {
-  console.log(`[v0] Opening external link: ${linkName} -> ${url}`)
+  console.log(`[ValorAiScraper++] Opening external link: ${linkName} -> ${url}`)
 
   // Show loading state
   const loadingToast = document.createElement("div")
@@ -524,7 +548,7 @@ const handleExternalLink = (url: string, linkName: string) => {
     // Use direct navigation instead of window.open to avoid popup blockers
     window.location.href = url
   } catch (error) {
-    console.error("[v0] External link error:", error)
+    console.error("[ValorAiScraper++] External link error:", error)
     loadingToast.className =
       "fixed top-4 right-4 bg-red-500/20 border border-red-500/30 text-red-400 px-4 py-2 rounded-lg z-50"
     loadingToast.textContent = `❌ Failed to open ${linkName}`
@@ -674,7 +698,7 @@ const InfoSection = () => (
                         size="sm"
                         variant="outline"
                         onClick={() => handlePdfDownload(pdf.url, pdf.title)}
-                        className="h-7 px-2 text-xs valor-focus-ring"
+                        className="h-7 px-2 valor-focus-ring"
                         aria-label={`Download ${pdf.title} PDF`}
                       >
                         <Download className="h-3 w-3 mr-1" />
@@ -817,7 +841,7 @@ const Footer = () => (
 )
 
 const handleRunCommand = async (proofKey: string, setRunningCommand: any, setShowOutput: any) => {
-  console.log(`[v0] Running command for proof: ${proofKey}`)
+  console.log(`[ValorAiScraper++] Running command for proof: ${proofKey}`)
   setRunningCommand(proofKey)
 
   // Show progress toast
@@ -865,6 +889,21 @@ export default function ValorDashboard() {
   const [runningCommand, setRunningCommand] = useState<string | null>(null)
   const [showOutput, setShowOutput] = useState<Record<string, boolean>>({})
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [showAnalytics, setShowAnalytics] = useState(false)
+  const [viewMode, setViewMode] = useState<"auto" | "mobile" | "tablet" | "desktop">("auto")
+  const [showContracts, setShowContracts] = useState(false)
+  const [showTokenExplorer, setShowTokenExplorer] = useState(false)
+  const [showGenesis, setShowGenesis] = useState(false)
+  const [showDocs, setShowDocs] = useState(false)
+  const [showValorCodex, setShowValorCodex] = useState(false)
+  const [showProtocolPurity, setShowProtocolPurity] = useState(false)
+  const [showAzreiLock, setShowAzreiLock] = useState(false)
+  const [showCommandCenter, setShowCommandCenter] = useState(false)
+  const [showAnchor, setShowAnchor] = useState(false) // Added useState for showAnchor
+  const [showVGMU, setShowVGMU] = useState(false)
+  const [showC3PA0, setShowC3PA0] = useState(false) // Added state for C3PA0 Sentinel
+  const [showCryptoRoots, setShowCryptoRoots] = useState(false) // Added state for Cryptographic Roots
+  const [showCanonical, setShowCanonical] = useState(false) // Added state for Canonicalization Dashboard
 
   const currentProof = proofData[activeProof]
 
@@ -888,99 +927,166 @@ export default function ValorDashboard() {
           <div className="flex items-center justify-between h-16">
             {/* Logo and Title */}
             <div className="flex items-center space-x-4">
-              <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
+              <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
                 Valor Ai+//e Token Exchange Network ™️ ®️ ©️
               </div>
               <div className="hidden md:block text-slate-400 text-sm">Interactive Verification Dashboard</div>
             </div>
 
-            {/* Dropdown Menu */}
-            <div className="relative">
-              <Button
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                variant="outline"
-                className="bg-slate-800/50 border-slate-700 text-slate-200 hover:bg-slate-700/50 hover:border-slate-600"
-              >
-                <Menu className="h-4 w-4 mr-2" />
-                <span className="hidden sm:inline">Navigation</span>
-                <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
-              </Button>
+            <div className="flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-1 bg-slate-800/50 border border-slate-700 rounded-lg p-1">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setViewMode("auto")}
+                  className={`h-8 px-3 ${
+                    viewMode === "auto"
+                      ? "bg-orange-500/20 text-orange-400 border-orange-500/30"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                  title="Auto-detect device"
+                >
+                  <Activity className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setViewMode("mobile")}
+                  className={`h-8 px-3 ${
+                    viewMode === "mobile"
+                      ? "bg-orange-500/20 text-orange-400 border-orange-500/30"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                  title="Mobile view"
+                >
+                  <Smartphone className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setViewMode("tablet")}
+                  className={`h-8 px-3 ${
+                    viewMode === "tablet"
+                      ? "bg-orange-500/20 text-orange-400 border-orange-500/30"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                  title="Tablet view"
+                >
+                  <Tablet className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setViewMode("desktop")}
+                  className={`h-8 px-3 ${
+                    viewMode === "desktop"
+                      ? "bg-orange-500/20 text-orange-400 border-orange-500/30"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                  title="Desktop view"
+                >
+                  <Monitor className="h-4 w-4" />
+                </Button>
+              </div>
 
-              {dropdownOpen && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setDropdownOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-80 bg-slate-900/95 backdrop-blur-sm border border-slate-700 rounded-lg shadow-xl z-50">
-                    <div className="p-4 space-y-3">
-                      {/* Overview Button */}
-                      <Button
-                        onClick={() => setActiveProof("overview")}
-                        variant={activeProof === "overview" ? "default" : "ghost"}
-                        className={`w-full justify-start ${
-                          activeProof === "overview"
-                            ? "bg-orange-500/20 text-orange-400 border-orange-500/30"
-                            : "text-slate-300 hover:bg-slate-800/50"
-                        }`}
-                      >
-                        <BarChart3 className="mr-3 h-4 w-4" />🔍 System Overview
-                      </Button>
+              {/* Dropdown Menu */}
+              <div className="relative">
+                <Button
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  variant="outline"
+                  className="bg-slate-800/50 border-slate-700 text-slate-200 hover:bg-slate-700/50 hover:border-slate-600"
+                >
+                  <Menu className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">Navigation</span>
+                  <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+                </Button>
 
-                      <div className="border-t border-slate-700 pt-3">
-                        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">
-                          Core Proofs (A-H)
-                        </h3>
-                        <div className="space-y-1">
-                          {Object.entries(proofData)
-                            .filter(([key]) => key !== "overview")
-                            .map(([key, proof]) => {
-                              const IconComponent = proof.icon
-                              const isActive = activeProof === key
-                              return (
-                                <Button
-                                  key={key}
-                                  variant="ghost"
-                                  className={`w-full justify-start text-left h-auto p-3 ${
-                                    isActive
-                                      ? "bg-orange-500/20 text-orange-400 border border-orange-500/30"
-                                      : "text-slate-300 hover:bg-slate-800/50"
-                                  }`}
-                                  onClick={() => setActiveProof(key)}
-                                >
-                                  <div className="flex items-start gap-3 w-full">
-                                    <IconComponent className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                                    <div className="flex-1 min-w-0">
-                                      <div className="font-medium text-sm leading-tight mb-1">{proof.title}</div>
-                                      <div className="flex items-center gap-2">
-                                        <Badge
-                                          variant={proof.status === "verified" ? "default" : "secondary"}
-                                          className={`text-xs ${
-                                            proof.status === "verified"
-                                              ? "bg-green-500/20 text-green-400 border-green-500/30"
-                                              : ""
-                                          }`}
-                                        >
-                                          {proof.status === "verified" ? "✅ VERIFIED" : "⏳ PENDING"}
-                                        </Badge>
-                                        <Badge variant="outline" className="text-xs text-slate-400 border-slate-600">
-                                          {proof.category}
-                                        </Badge>
+                {dropdownOpen && (
+                  <>
+                    <div className="fixed inset-0 z-40" onClick={() => setDropdownOpen(false)} />
+                    <div className="absolute right-0 mt-2 w-80 bg-slate-900/95 backdrop-blur-sm border border-slate-700 rounded-lg shadow-xl z-50">
+                      <div className="p-4 space-y-3">
+                        {/* Overview Button */}
+                        <Button
+                          onClick={() => setActiveProof("overview")}
+                          variant={activeProof === "overview" ? "default" : "ghost"}
+                          className={`w-full justify-start ${
+                            activeProof === "overview"
+                              ? "bg-orange-500/20 text-orange-400 border-orange-500/30"
+                              : "text-slate-300 hover:bg-slate-800/50"
+                          }`}
+                        >
+                          <BarChart3 className="mr-3 h-4 w-4" />🔍 System Overview
+                        </Button>
+
+                        <div className="border-t border-slate-700 pt-3">
+                          <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">
+                            Core Proofs (A-H)
+                          </h3>
+                          <div className="space-y-1">
+                            {Object.entries(proofData)
+                              .filter(([key]) => key !== "overview")
+                              .map(([key, proof]) => {
+                                const IconComponent = proof.icon
+                                const isActive = activeProof === key
+                                return (
+                                  <Button
+                                    key={key}
+                                    variant="ghost"
+                                    className={`w-full justify-start text-left h-auto p-3 ${
+                                      isActive
+                                        ? "bg-orange-500/20 text-orange-400 border border-orange-500/30"
+                                        : "text-slate-300 hover:bg-slate-800/50"
+                                    }`}
+                                    onClick={() => setActiveProof(key)}
+                                  >
+                                    <div className="flex items-start gap-3 w-full">
+                                      <IconComponent className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                                      <div className="flex-1 min-w-0">
+                                        <div className="font-medium text-sm leading-tight mb-1">{proof.title}</div>
+                                        <div className="flex items-center gap-2">
+                                          <Badge
+                                            variant={proof.status === "verified" ? "default" : "secondary"}
+                                            className={`text-xs ${
+                                              proof.status === "verified"
+                                                ? "bg-green-500/20 text-green-400 border-green-500/30"
+                                                : ""
+                                            }`}
+                                          >
+                                            {proof.status === "verified" ? "✅ VERIFIED" : "⏳ PENDING"}
+                                          </Badge>
+                                          <Badge variant="outline" className="text-xs text-slate-400 border-slate-600">
+                                            {proof.category}
+                                          </Badge>
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
-                                </Button>
-                              )
-                            })}
+                                  </Button>
+                                )
+                              })}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </>
-              )}
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>
       </nav>
 
-      <main className="valor-container">
+      <main
+        className={`valor-container ${
+          viewMode === "mobile"
+            ? "max-w-[480px]"
+            : viewMode === "tablet"
+              ? "max-w-[768px]"
+              : viewMode === "desktop"
+                ? "max-w-[1440px]"
+                : ""
+        }`}
+      >
         <div
           className="valor-responsive-wrapper"
           style={{
@@ -988,27 +1094,512 @@ export default function ValorDashboard() {
             padding: `0 clamp(0.5rem, 2vw, 1rem)`,
           }}
         >
-          <div className="space-y-8 mb-8">
+          <div className="space-y-4 sm:space-y-6 lg:space-y-8 mb-8">
+            {showProtocolPurity && (
+              <Card className="border-red-500/30 bg-gradient-to-br from-red-950/50 to-red-900/30">
+                <CardContent className="pt-6">
+                  <ProtocolPurity />
+                </CardContent>
+              </Card>
+            )}
+
+            {showAzreiLock && (
+              <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+                <AzreiTripleLock />
+              </div>
+            )}
+
+            {showCommandCenter && (
+              <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-950/50 to-emerald-900/30">
+                <CardContent className="pt-6">
+                  <CommandCenter />
+                </CardContent>
+              </Card>
+            )}
+
+            {showAnchor && (
+              <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-950/50 to-emerald-900/30">
+                <CardContent className="pt-6">
+                  <AnchorMonitor />
+                </CardContent>
+              </Card>
+            )}
+
+            {showVGMU && (
+              <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-950/50 to-blue-950/30">
+                <CardContent className="pt-6">
+                  <VGMUStatus />
+                </CardContent>
+              </Card>
+            )}
+
+            {showC3PA0 && (
+              <Card className="border-purple-500/30 bg-gradient-to-br from-purple-950/50 to-blue-950/30">
+                <CardContent className="pt-6">
+                  <C3PA0Sentinel />
+                </CardContent>
+              </Card>
+            )}
+
+            {showCryptoRoots && (
+              <Card className="border-purple-500/30 bg-gradient-to-br from-purple-950/50 to-cyan-950/30">
+                <CardContent className="pt-6">
+                  <CryptographicRoots />
+                </CardContent>
+              </Card>
+            )}
+
+            {showCanonical && (
+              <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-950/50 to-green-950/30">
+                <CardContent className="pt-6">
+                  <CanonicalizationDashboard />
+                </CardContent>
+              </Card>
+            )}
+
+            <ValorAiClawback />
             <TreasuryDashboard />
             <TradingCharts />
             <TokenAudit />
-          </div>
 
-          <div className="mb-8">
-            <div className="flex items-center gap-4 mb-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-white">{currentProof.title}</h1>
-              {getStatusIcon(currentProof.status)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              <Button
+                onClick={() => {
+                  setShowCommandCenter(!showCommandCenter)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showCommandCenter ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showCommandCenter
+                    ? "bg-gradient-to-r from-emerald-500/20 to-emerald-600/20 border-emerald-500/50 hover:from-emerald-500/30 hover:to-emerald-600/30"
+                    : "bg-gradient-to-r from-emerald-500/10 to-emerald-600/10 border-emerald-500/30 hover:from-emerald-500/20 hover:to-emerald-600/20"
+                }`}
+              >
+                <Rocket className="h-4 w-4 mr-2" />
+                {showCommandCenter ? "Hide Command Center" : "🚀 Command Center"}
+              </Button>
+
+              <Button
+                onClick={() => {
+                  setShowAzreiLock(!showAzreiLock)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showAzreiLock ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showAzreiLock
+                    ? "bg-gradient-to-r from-emerald-500/20 to-emerald-600/20 border-emerald-500/50 hover:from-emerald-500/30 hover:to-emerald-600/30"
+                    : "bg-gradient-to-r from-emerald-500/10 to-emerald-600/10 border-emerald-500/30 hover:from-emerald-500/20 hover:to-emerald-600/20"
+                }`}
+              >
+                <Lock className="h-4 w-4 mr-2" />
+                {showAzreiLock ? "Hide AZREI Triple Lock" : "🔒 AZREI Triple Lock"}
+              </Button>
+
+              <Button
+                onClick={() => {
+                  setShowProtocolPurity(!showProtocolPurity)
+                  setShowAzreiLock(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showProtocolPurity ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showProtocolPurity
+                    ? "bg-gradient-to-r from-red-500/20 to-red-600/20 border-red-500/50 hover:from-red-500/30 hover:to-red-600/30"
+                    : "bg-gradient-to-r from-red-500/10 to-red-600/10 border-red-500/30 hover:from-red-500/20 hover:to-red-600/20"
+                }`}
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                {showProtocolPurity ? "Hide Protocol PURITY" : "⚠️ Protocol PURITY"}
+              </Button>
+
+              <Button
+                onClick={() => {
+                  setShowGenesis(!showGenesis)
+                  setShowAzreiLock(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowProtocolPurity(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showGenesis ? "default" : "outline"}
+                className="min-h-[44px]"
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                {showGenesis ? "Hide Genesis Constants" : "View Genesis Constants"}
+              </Button>
+              <Button
+                onClick={() => {
+                  setShowTokenExplorer(!showTokenExplorer)
+                  setShowAzreiLock(false)
+                  setShowGenesis(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowProtocolPurity(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showTokenExplorer ? "default" : "outline"}
+                className="min-h-[44px]"
+              >
+                <Activity className="h-4 w-4 mr-2" />
+                {showTokenExplorer ? "Hide Token Explorer" : "View Token Explorer"}
+              </Button>
+              <Button
+                onClick={() => {
+                  setShowContracts(!showContracts)
+                  setShowAzreiLock(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowProtocolPurity(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showContracts ? "default" : "outline"}
+                className="min-h-[44px]"
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                {showContracts ? "Hide NEWT Contracts" : "Manage NEWT Contracts"}
+              </Button>
+              <Button
+                onClick={() => {
+                  setShowAnalytics(!showAnalytics)
+                  setShowAzreiLock(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowDocs(false)
+                  setShowContracts(false)
+                  setShowValorCodex(false)
+                  setShowProtocolPurity(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showAnalytics ? "default" : "outline"}
+                className="min-h-[44px]"
+              >
+                <BarChart3 className="h-4 w-4 mr-2" />
+                {showAnalytics ? "Hide Analytics" : "View Analytics"}
+              </Button>
+              <Button
+                onClick={() => {
+                  setShowDocs(!showDocs)
+                  setShowAzreiLock(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowAnalytics(false)
+                  setShowContracts(false)
+                  setShowValorCodex(false)
+                  setShowProtocolPurity(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showDocs ? "default" : "outline"}
+                className="min-h-[44px]"
+              >
+                <FileText className="h-4 w-4 mr-2" />
+                {showDocs ? "Hide Documentation" : "View Documentation"}
+              </Button>
+              <Button
+                onClick={() => {
+                  setShowValorCodex(!showValorCodex)
+                  setShowAzreiLock(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowAnalytics(false)
+                  setShowContracts(false)
+                  setShowDocs(false)
+                  setShowProtocolPurity(false)
+                  setShowCommandCenter(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showValorCodex ? "default" : "outline"}
+                className="min-h-[44px] bg-gradient-to-r from-amber-500/10 to-amber-600/10 border-amber-500/30 hover:from-amber-500/20 hover:to-amber-600/20"
+              >
+                <BookOpen className="h-4 w-4 mr-2" />
+                {showValorCodex ? "Hide Valor Codex" : "Open Valor Codex"}
+              </Button>
+
+              {/* Universal Anchor Button */}
+              <Button
+                onClick={() => {
+                  setShowAnchor(!showAnchor)
+                  setShowCommandCenter(false)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showAnchor ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showAnchor
+                    ? "bg-gradient-to-r from-emerald-500/20 to-emerald-600/20 border-emerald-500/50 hover:from-emerald-500/30 hover:to-emerald-600/30"
+                    : "bg-gradient-to-r from-emerald-500/10 to-emerald-600/10 border-emerald-500/30 hover:from-emerald-500/20 hover:to-emerald-600/20"
+                }`}
+              >
+                <Activity className="h-4 w-4 mr-2" />
+                {showAnchor ? "Hide Universal Anchor" : "⚓ Universal Anchor V0"}
+              </Button>
+
+              <Button
+                onClick={() => {
+                  setShowVGMU(!showVGMU)
+                  setShowCommandCenter(false)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowAnchor(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showVGMU ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showVGMU
+                    ? "bg-gradient-to-r from-emerald-500/20 to-blue-500/20 border-emerald-500/50 hover:from-emerald-500/30 hover:to-blue-500/30"
+                    : "bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border-emerald-500/30 hover:from-emerald-500/20 hover:to-blue-500/20"
+                }`}
+              >
+                <Zap className="h-4 w-4 mr-2" />
+                {showVGMU ? "Hide vGMU Status" : "⚡ vGMU & Treasury Status"}
+              </Button>
+
+              {/* C3PA0 Sentinel Button */}
+              <Button
+                onClick={() => {
+                  setShowC3PA0(!showC3PA0)
+                  setShowCommandCenter(false)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showC3PA0 ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showC3PA0
+                    ? "bg-gradient-to-r from-purple-500/20 to-blue-500/20 border-purple-500/50 hover:from-purple-500/30 hover:to-blue-500/30"
+                    : "bg-gradient-to-r from-purple-500/10 to-blue-500/10 border-purple-500/30 hover:from-purple-500/20 hover:to-blue-500/20"
+                }`}
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                {showC3PA0 ? "Hide C3PA0 Sentinel" : "🛡️ C3PA0 Sentinel Core"}
+              </Button>
+
+              {/* Cryptographic Roots Button */}
+              <Button
+                onClick={() => {
+                  setShowCryptoRoots(!showCryptoRoots)
+                  setShowCommandCenter(false)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCanonical(false)
+                }}
+                variant={showCryptoRoots ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showCryptoRoots
+                    ? "bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border-purple-500/50 hover:from-purple-500/30 hover:to-cyan-500/30"
+                    : "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border-purple-500/30 hover:from-purple-500/20 hover:to-cyan-500/20"
+                }`}
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                {showCryptoRoots ? "Hide Crypto Roots" : "🔐 Cryptographic Roots"}
+              </Button>
+
+              {/* Canonicalization Button */}
+              <Button
+                onClick={() => {
+                  setShowCanonical(!showCanonical)
+                  setShowCommandCenter(false)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                }}
+                variant={showCanonical ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showCanonical
+                    ? "bg-gradient-to-r from-emerald-500/20 to-green-500/20 border-emerald-500/50 hover:from-emerald-500/30 hover:to-green-500/30"
+                    : "bg-gradient-to-r from-emerald-500/10 to-green-500/10 border-emerald-500/30 hover:from-emerald-500/20 hover:to-green-500/20"
+                }`}
+              >
+                <FileCheck className="h-4 w-4 mr-2" />
+                {showCanonical ? "Hide Canonicalization" : "📜 Canonicalization System"}
+              </Button>
             </div>
-            <p className="text-slate-400 text-lg leading-relaxed">{currentProof.description}</p>
+
+            {showGenesis && (
+              <Card className="border-blue-500/20 bg-blue-500/5">
+                <CardContent className="pt-6">
+                  <GenesisConstants />
+                </CardContent>
+              </Card>
+            )}
+
+            {showTokenExplorer && (
+              <Card className="border-amber-500/20">
+                <CardContent className="pt-6">
+                  <TokenExplorer />
+                </CardContent>
+              </Card>
+            )}
+
+            {showValorCodex && (
+              <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-orange-500/5">
+                <CardContent className="p-0">
+                  <ValorCodex />
+                </CardContent>
+              </Card>
+            )}
+
+            {showContracts && (
+              <Card className="border-primary/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Shield className="h-6 w-6" />
+                    NEWT System Contract Management
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Tabs defaultValue="deploy" className="w-full">
+                    <TabsList className="grid w-full grid-cols-4">
+                      <TabsTrigger value="deploy">Deploy</TabsTrigger>
+                      <TabsTrigger value="interact">Interact</TabsTrigger>
+                      <TabsTrigger value="monitor">Monitor</TabsTrigger>
+                      <TabsTrigger value="admin">Admin</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="deploy" className="mt-6">
+                      <ContractDeployment />
+                    </TabsContent>
+                    <TabsContent value="interact" className="mt-6">
+                      <ContractInteraction />
+                    </TabsContent>
+                    <TabsContent value="monitor" className="mt-6">
+                      <ContractMonitoring />
+                    </TabsContent>
+                    <TabsContent value="admin" className="mt-6">
+                      <SaintPaulNodeAdmin />
+                    </TabsContent>
+                  </Tabs>
+                </CardContent>
+              </Card>
+            )}
+
+            {showAnalytics && <AnalyticsDashboard />}
+            {showDocs && <DocumentationHub />}
           </div>
 
+          {/* System Overview Section */}
           {activeProof === "overview" ? (
             <div className="space-y-6">
               <div className="valor-quick-actions">
                 <div className="flex items-center gap-3 mb-6">
                   <Zap className="h-6 w-6 text-orange-400" />
                   <h2 className="text-2xl font-bold text-white">🚀 Developer Quick Actions</h2>
-                  <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">Valor Ai+//e LIVE</Badge>
+                  <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">ValorAiScraper++ LIVE</Badge>
                 </div>
 
                 <div className="valor-quick-action-grid">
@@ -1062,7 +1653,7 @@ export default function ValorDashboard() {
               <SystemOverview />
             </div>
           ) : (
-            // ... existing proof detail code ...
+            // Proof Detail Section
             <div className="space-y-6">
               {/* Status Banner */}
               <div className="bg-gradient-to-r from-green-500/10 via-green-500/5 to-transparent border border-green-500/20 rounded-lg p-6">

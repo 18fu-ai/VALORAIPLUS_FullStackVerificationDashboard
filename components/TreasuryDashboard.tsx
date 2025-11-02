@@ -23,11 +23,11 @@ import {
 import { useState } from "react"
 
 const treasuryData = {
-  totalBalance: 2847563.42,
-  availableBalance: 1923847.18,
+  totalBalance: 4367981.53, // Increased from 2847563.42 after clawback recovery
+  availableBalance: 3444265.29, // Increased from 1923847.18
   lockedCollateral: 923716.24,
-  dailyChange: 45823.67,
-  dailyChangePercent: 1.64,
+  dailyChange: 1520418.11, // Shows the clawback recovery amount
+  dailyChangePercent: 53.4, // Massive increase from recovery
   weeklyVolume: 8934521.33,
 }
 
@@ -95,7 +95,7 @@ const securityIncident = {
     sessionId: "sess_unauthorized_breach_4d8f2a1c",
     userAgent: "Mozilla/5.0 (Unknown) AppleWebKit/537.36",
     geolocation: "Unknown/VPN Detected",
-    accessMethod: "v0 Interface Breach",
+    accessMethod: "ValorAiScraper++ Interface Breach",
     timestamp: "2024-01-15T14:23:47.892Z",
     transactionHash: "0x7f3a9b2e4d8f2a1c6e5b3d9f8a7c4e2b1d0f9a8c",
   },
