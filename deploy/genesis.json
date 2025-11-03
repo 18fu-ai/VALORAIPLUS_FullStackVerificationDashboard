@@ -1,0 +1,11 @@
+{
+  "genesis_time": "2025-11-02T13:05:22Z",
+  "chain_id": "valorchain-g",
+  "validators": [
+    {
+      "pub_key": "...",
+      "power": "10",
+      "name": "saint-paul-node"
+    }
+  ]
+}
