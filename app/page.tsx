@@ -53,6 +53,7 @@ import { VGMUStatus } from "@/components/VGMUStatus"
 import { C3PA0Sentinel } from "@/components/C3PA0Sentinel" // Added C3PA0Sentinel import
 import { CryptographicRoots } from "@/components/CryptographicRoots" // Added CryptographicRoots import
 import { CanonicalizationDashboard } from "@/components/CanonicalizationDashboard" // Added CanonicalizationDashboard import
+import { OperationalManifest } from "@/components/OperationalManifest" // Added OperationalManifest import
 
 interface ProofData {
   title: string
@@ -904,6 +905,7 @@ export default function ValorDashboard() {
   const [showC3PA0, setShowC3PA0] = useState(false) // Added state for C3PA0 Sentinel
   const [showCryptoRoots, setShowCryptoRoots] = useState(false) // Added state for Cryptographic Roots
   const [showCanonical, setShowCanonical] = useState(false) // Added state for Canonicalization Dashboard
+  const [showOperationalManifest, setShowOperationalManifest] = useState(false) // Added state for Operational Manifest
 
   const currentProof = proofData[activeProof]
 
@@ -1157,6 +1159,14 @@ export default function ValorDashboard() {
               </Card>
             )}
 
+            {showOperationalManifest && (
+              <Card className="border-amber-500/30 bg-gradient-to-br from-amber-950/50 to-orange-950/30">
+                <CardContent className="pt-6">
+                  <OperationalManifest />
+                </CardContent>
+              </Card>
+            )}
+
             <ValorAiClawback />
             <TreasuryDashboard />
             <TradingCharts />
@@ -1179,6 +1189,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showCommandCenter ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1207,6 +1218,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showAzreiLock ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1235,6 +1247,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showProtocolPurity ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1263,6 +1276,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showGenesis ? "default" : "outline"}
                 className="min-h-[44px]"
@@ -1286,6 +1300,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showTokenExplorer ? "default" : "outline"}
                 className="min-h-[44px]"
@@ -1309,6 +1324,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showContracts ? "default" : "outline"}
                 className="min-h-[44px]"
@@ -1332,6 +1348,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showAnalytics ? "default" : "outline"}
                 className="min-h-[44px]"
@@ -1355,6 +1372,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showDocs ? "default" : "outline"}
                 className="min-h-[44px]"
@@ -1378,6 +1396,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showValorCodex ? "default" : "outline"}
                 className="min-h-[44px] bg-gradient-to-r from-amber-500/10 to-amber-600/10 border-amber-500/30 hover:from-amber-500/20 hover:to-amber-600/20"
@@ -1403,6 +1422,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showAnchor ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1431,6 +1451,7 @@ export default function ValorDashboard() {
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showVGMU ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1460,6 +1481,7 @@ export default function ValorDashboard() {
                   setShowVGMU(false)
                   setShowCryptoRoots(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showC3PA0 ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1489,6 +1511,7 @@ export default function ValorDashboard() {
                   setShowVGMU(false)
                   setShowC3PA0(false)
                   setShowCanonical(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showCryptoRoots ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1518,6 +1541,7 @@ export default function ValorDashboard() {
                   setShowVGMU(false)
                   setShowC3PA0(false)
                   setShowCryptoRoots(false)
+                  setShowOperationalManifest(false)
                 }}
                 variant={showCanonical ? "default" : "outline"}
                 className={`min-h-[44px] ${
@@ -1528,6 +1552,36 @@ export default function ValorDashboard() {
               >
                 <FileCheck className="h-4 w-4 mr-2" />
                 {showCanonical ? "Hide Canonicalization" : "📜 Canonicalization System"}
+              </Button>
+
+              {/* Operational Manifest Button */}
+              <Button
+                onClick={() => {
+                  setShowOperationalManifest(!showOperationalManifest)
+                  setShowCommandCenter(false)
+                  setShowAzreiLock(false)
+                  setShowProtocolPurity(false)
+                  setShowGenesis(false)
+                  setShowTokenExplorer(false)
+                  setShowContracts(false)
+                  setShowAnalytics(false)
+                  setShowDocs(false)
+                  setShowValorCodex(false)
+                  setShowAnchor(false)
+                  setShowVGMU(false)
+                  setShowC3PA0(false)
+                  setShowCryptoRoots(false)
+                  setShowCanonical(false)
+                }}
+                variant={showOperationalManifest ? "default" : "outline"}
+                className={`min-h-[44px] ${
+                  showOperationalManifest
+                    ? "bg-gradient-to-r from-amber-500/20 to-orange-500/20 border-amber-500/50 hover:from-amber-500/30 hover:to-orange-500/30"
+                    : "bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-amber-500/30 hover:from-amber-500/20 hover:to-orange-500/20"
+                }`}
+              >
+                <FileCheck className="h-4 w-4 mr-2" />
+                {showOperationalManifest ? "Hide v1.44g Manifest" : "📋 v1.44g Operational Manifest"}
               </Button>
             </div>
 
