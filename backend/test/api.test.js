@@ -40,6 +40,8 @@ test('end-to-end: register, verify, anchor, audit, tamper detection', async () =
   const t = await boot();
   try {
     assert.strictEqual((await fetch(`${t.base}/health`)).status, 200);
+    const m = await (await fetch(`${t.base}/api/metrics`)).json();
+    assert.ok(m.rssMB > 0 && m.evidenceCount === 0);
     // writes need the key
     let r = await fetch(`${t.base}/api/evidence`, { method: 'POST', body: fileForm('hello', { category: 'document' }) });
     assert.strictEqual(r.status, 401);

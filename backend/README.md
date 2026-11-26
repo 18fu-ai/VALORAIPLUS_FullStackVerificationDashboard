@@ -28,6 +28,7 @@ Blueprint elements that have no software equivalent (for example the 14D core, N
 |---|---|---|---|
 | GET | `/health` | no | Liveness and storage check |
 | GET | `/api/status` | no | Live status of every component |
+| GET | `/api/metrics` | no | Real server memory, uptime, load, and counts |
 | POST | `/api/evidence` | key | Multipart: `file`, `category`, optional `description`, `pin=true` |
 | GET | `/api/evidence[?category=]` | no | List registered files |
 | GET | `/api/evidence/:sha256` | no | Record and Merkle inclusion proof |
@@ -67,3 +68,18 @@ The persistent disk (`/var/data`) requires a paid Render instance. Without it, e
 | `DATA_DIR` | `./data` | Storage location |
 | `PINATA_JWT` | (none) | Turns on IPFS pinning |
 | `MAX_UPLOAD_MB` | 200 | Upload size limit |
+
+## Front end (`frontend/index.html`)
+
+This is a single-file console built on the original ValorAiPlus Unified UIX layout. Every panel reads from this API:
+
+- **Header:** a real `/health` check every 30 seconds. It shows UNAVAILABLE when the backend can't be reached.
+- **Server Telemetry:** real numbers from `/api/metrics`.
+- **Component Status:** real results from `/api/status`.
+- **Bitcoin Anchoring:** real OpenTimestamps anchors, with the "Check confirmation" and "Download .ots" buttons.
+- **Evidence Registry:** register a file (needs the operator key) and a public "is this exact file registered?" check.
+- **Event Stream:** real request results, plus the server's audit log and a chain check.
+
+To set the backend URL, use Settings, a `?api=https://...` link, or `window.VALOR_API_URL`. The operator key is kept only in the browser tab (sessionStorage) and is never written into the page. All server data is displayed with `textContent`, so a malicious filename can't inject script.
+
+You can host the page anywhere (Vercel, Netlify, GitHub Pages). Add that site's origin to the backend's `ALLOWED_ORIGINS`.

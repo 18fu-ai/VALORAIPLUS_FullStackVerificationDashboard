@@ -53,6 +53,18 @@ function createApp(opts = {}) {
     res.status(ok ? 200 : 503).json({ status: ok ? 'ok' : 'storage-unwritable', startedAt, time: new Date().toISOString() });
   });
 
+  // Real process/host metrics (replaces simulated "hardware telemetry").
+  app.get('/api/metrics', (req, res) => {
+    const m = process.memoryUsage();
+    const os = require('os');
+    res.json({
+      uptimeSec: Math.round(process.uptime()), node: process.version, platform: `${os.platform()} ${os.arch()}`,
+      rssMB: +(m.rss / 1048576).toFixed(1), heapUsedMB: +(m.heapUsed / 1048576).toFixed(1), heapTotalMB: +(m.heapTotal / 1048576).toFixed(1),
+      hostMemUsedPct: +((1 - os.freemem() / os.totalmem()) * 100).toFixed(1), loadAvg1m: +os.loadavg()[0].toFixed(2),
+      evidenceCount: evidence().length, anchorCount: anchors().length, auditEntries: audit.all().length,
+    });
+  });
+
   // Every component status below is computed from a live check at request time.
   app.get('/api/status', (req, res) => {
     const ev = evidence();
