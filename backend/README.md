@@ -24,20 +24,37 @@ Blueprint elements that have no software equivalent (for example the 14D core, N
 
 ## API
 
-| Method | Path | Auth | Purpose |
+Codex Part III mapping: the manifest (Articles I, II and V), private receipts, custody, corrections and review (Article III), and Safe Mode (Article IV). Modules without an activation record (Oracle Monitor, TNAP Treasury Executor, Macro Governor, DAO Governance Registry) appear in the manifest as `not-activated` and have no endpoints.
+
+Access levels: **public**, **receipt** (`x-receipt-token` header, or the operator key), **operator** (`x-api-key` header).
+
+| Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/health` | no | Liveness and storage check |
-| GET | `/api/status` | no | Live status of every component |
-| GET | `/api/metrics` | no | Real server memory, uptime, load, and counts |
-| POST | `/api/evidence` | key | Multipart: `file`, `category`, optional `description`, `pin=true` |
-| GET | `/api/evidence[?category=]` | no | List registered files |
-| GET | `/api/evidence/:sha256` | no | Record and Merkle inclusion proof |
-| POST | `/api/verify` | no | Multipart `file`: is this exact file registered? |
-| GET | `/api/merkle` | no | Current Merkle root |
-| POST | `/api/anchors` | key | Timestamp the current root on Bitcoin through OpenTimestamps |
-| POST | `/api/anchors/:id/upgrade` | key | Check calendars for a Bitcoin confirmation |
-| GET | `/api/anchors` / `/api/anchors/:id/ots` | no | List anchors / download the `.ots` proof |
-| GET | `/api/audit` / `/api/audit/verify` | no | Audit log / recompute the chain |
+| GET | `/health` | public | Liveness and storage check |
+| GET | `/api/status` | public | Live status of every component, including Safe Mode |
+| GET | `/api/metrics` | public | Real server memory, uptime, load, and counts |
+| GET | `/api/manifest` | public | ML-DSA-44-signed module manifest and activation record |
+| GET | `/api/manifest/history` | public | Every manifest version published |
+| POST | `/api/verify` | public | Multipart `file`: registered or not, plus anchoring state (no identifiers) |
+| GET | `/api/merkle` | public | Current Merkle root |
+| GET | `/api/anchors`, `/api/anchors/:id/ots` | public | Evidence-root history (roots only) and `.ots` proofs |
+| GET | `/api/audit/verify` | public | Recompute the audit chain (counts only) |
+| GET | `/api/safe-mode` | public | Current halts |
+| GET | `/api/receipts/:id` | receipt | The signed receipt, anchoring and inclusion proof, custody, corrections, reviews |
+| POST | `/api/receipts/:id/corrections` | receipt | With `file`: a corrected version linked to the original. Without: a challenge to a custody entry. `reason` is required |
+| POST | `/api/receipts/:id/review` | receipt | Request human review (`reason`) |
+| POST | `/api/evidence` | operator | Multipart: `file`, `category`, optional `description`, `assertedDate`, `pin=true`. Returns the receipt token once |
+| GET | `/api/evidence` | operator | Full private registry |
+| POST | `/api/receipts/:id/custody` | operator | Add a custody event (`event`, `note`) |
+| GET/POST | `/api/corrections`, `/api/corrections/:id/disposition` | operator | Review queue: `accepted`, `rejected` or `resolved` |
+| GET/POST | `/api/reviews`, `/api/reviews/:id/disposition` | operator | Same, for review requests |
+| POST | `/api/anchors`, `/api/anchors/:id/upgrade` | operator | Anchor the current root (records `failed` if the calendars can't be reached) and check for Bitcoin confirmation |
+| GET | `/api/audit` | operator | Full audit log |
+| POST | `/api/safe-mode`, `/api/safe-mode/:op/restart` | operator | Halt `registration` or `anchoring` (`rule`, `reviewAuthority`, `lastReliableObservation`). Restart needs `authorization` and a passing fresh integrity check |
+
+Receipts keep `receivedAt` (when the registry got the file) separate from `assertedDate` (a date someone claims, which is not verified). Anchoring halts automatically if any stored file fails its re-hash. Receipt retrieval keeps working during every halt.
+
+Signing key: set `SIGNING_SEED` (64 hex characters) to keep the same ML-DSA-44 key across hosts. Otherwise a seed is generated once and stored in `DATA_DIR`. Back it up: losing it means new receipts are signed with a new key.
 
 Anyone can check a downloaded `.ots` proof independently with the official client: `ots verify merkle-root-<root>.ots -d <root>`.
 
@@ -68,6 +85,7 @@ The persistent disk (`/var/data`) requires a paid Render instance. Without it, e
 | `DATA_DIR` | `./data` | Storage location |
 | `PINATA_JWT` | (none) | Turns on IPFS pinning |
 | `MAX_UPLOAD_MB` | 200 | Upload size limit |
+| `SIGNING_SEED` | (generated) | 64-hex seed for the ML-DSA-44 signing key |
 
 ## Front end (`frontend/index.html`)
 
