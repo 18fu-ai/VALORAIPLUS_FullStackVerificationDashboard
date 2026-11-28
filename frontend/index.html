@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValorAiPlus Unified UIX - Verification Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { darker: '#030712', cardBg: '#0b0f19' } } } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        .card { background:#0b0f19; border:1px solid rgba(30,41,59,.8); border-radius:1rem; padding:1.25rem; box-shadow:0 20px 25px -5px rgba(0,0,0,.3); }
+        .h2 { font-size:.75rem; font-weight:700; color:#94a3b8; letter-spacing:.05em; text-transform:uppercase; display:flex; align-items:center; gap:.5rem; }
+        .btn { font-size:.75rem; padding:.5rem .9rem; border-radius:.75rem; border:1px solid #334155; background:#1e293b; color:#e2e8f0; transition:.15s; }
+        .btn:hover:not(:disabled) { background:#334155; }
+        .btn:disabled { opacity:.4; cursor:not-allowed; }
+        .inp { background:#0f172a; border:1px solid #1e293b; border-radius:.6rem; padding:.45rem .6rem; font-size:.75rem; color:#e2e8f0; width:100%; }
+        .badge { font-size:10px; font-weight:700; padding:.1rem .45rem; border-radius:.3rem; border:1px solid; white-space:normal; text-align:right; max-width:55%; flex-shrink:0; }
+    </style>
+</head>
+<body class="bg-darker text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+<header class="border-b border-slate-800/80 bg-cardBg/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div class="flex items-center space-x-3">
+        <div id="hdr-dot" class="h-3 w-3 rounded-full bg-slate-500"></div>
+        <h1 class="text-base sm:text-lg font-bold tracking-wider flex items-center gap-2">
+            VALORAIPLUS® <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">Verification Console</span>
+        </h1>
+    </div>
+    <div class="flex items-center gap-3">
+        <div id="backend-status" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-700 text-slate-400 bg-slate-900">SERVER: CHECKING…</div>
+        <button class="btn font-mono" onclick="toggleSettings()">Settings</button>
+    </div>
+</header>
+
+<!-- Settings: API URL and operator key (key stays in this browser tab only) -->
+<section id="settings" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="card grid sm:grid-cols-3 gap-3 items-end">
+        <label class="text-xs text-slate-400 sm:col-span-1">Backend URL
+            <input id="api-url" class="inp mt-1 font-mono" placeholder="https://your-backend.onrender.com">
+        </label>
+        <label class="text-xs text-slate-400 sm:col-span-1">Operator API key (needed only for uploads and anchoring)
+            <input id="api-key" type="password" class="inp mt-1 font-mono" placeholder="kept in this tab only, never saved to the site">
+        </label>
+        <div class="flex gap-2"><button class="btn" onclick="saveSettings()">Save &amp; reconnect</button><button class="btn" onclick="forgetKey()">Forget key</button></div>
+    </div>
+</section>
+
+<main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Left column -->
+    <div class="space-y-6 flex flex-col">
+        <section class="card">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="h2"><span class="text-emerald-400">■</span> Server Telemetry</h2>
+                <button onclick="refreshAll()" class="text-xs text-emerald-400 hover:text-emerald-300 font-mono">Poll [↺]</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5 font-mono"><span class="text-slate-300">Host Memory Used</span><span id="mem-val" class="text-emerald-400">—</span></div>
+                    <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800"><div id="mem-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width:0"></div></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 font-mono text-xs" id="metrics-grid"></div>
+            </div>
+            <p id="metrics-time" class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 font-mono">No data yet.</p>
+        </section>
+
+        <section class="card flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="h2"><span class="text-purple-400">■</span> Component Status</h2>
+                <span id="status-time" class="text-[11px] font-mono text-slate-500"></span>
+            </div>
+            <div id="components" class="space-y-2 font-mono text-xs"><div class="text-slate-500">Waiting for backend…</div></div>
+            <p class="mt-4 text-[11px] text-slate-500">Each status is computed by the server at the moment you load it. Nothing here is preset.</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <button class="btn" data-write="1" onclick="haltOp()">Engage Safe Mode</button>
+                <button class="btn" data-write="1" onclick="restartOp()">Restart halted operation</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="h2"><span class="text-teal-400">■</span> Module Manifest</h2>
+                <span id="policy-ver" class="text-[11px] font-mono text-slate-500"></span>
+            </div>
+            <div id="modules" class="space-y-2 text-xs"></div>
+            <p id="sig-info" class="mt-3 text-[11px] text-slate-500 font-mono break-all"></p>
+        </section>
+    </div>
+
+    <!-- Right column -->
+    <div class="lg:col-span-2 space-y-6 flex flex-col">
+
+        <section class="card">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
+                <div>
+                    <h2 class="h2"><span class="text-amber-400">■</span> Bitcoin Anchoring Pipeline</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Merkle root &rarr; OpenTimestamps calendars (pending) &rarr; Bitcoin block (confirmed, usually a few hours)</p>
+                    <p class="text-[11px] text-slate-500 mt-1 font-mono break-all">Current Merkle root: <span id="merkle-root" class="text-slate-300">—</span></p>
+                </div>
+                <button id="btn-anchor" onclick="anchorNow()" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold py-2 px-4 rounded-xl text-xs shadow-lg shadow-amber-500/20 disabled:opacity-40">Anchor Current Root</button>
+            </div>
+            <div id="anchor-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+        </section>
+
+        <section class="card">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="h2"><span class="text-sky-400">■</span> Evidence Registry <span class="text-slate-500 normal-case font-normal">(private, operator view)</span></h2>
+                <span id="ev-count" class="text-xs font-mono text-slate-500"></span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <form id="reg-form" class="space-y-2 bg-slate-900/60 border border-slate-800 rounded-xl p-3" onsubmit="registerEvidence(event)">
+                    <div class="text-xs font-semibold text-slate-300">Register a file <span class="text-slate-500 font-normal">(needs operator key)</span></div>
+                    <input id="reg-file" type="file" class="inp" required>
+                    <select id="reg-cat" class="inp" required>
+                        <option value="document">document</option><option value="audio-video">audio-video</option>
+                        <option value="communication">communication</option><option value="financial-record">financial-record</option>
+                    </select>
+                    <input id="reg-desc" class="inp" maxlength="2000" placeholder="Description (private, optional)">
+                    <input id="reg-date" class="inp" maxlength="64" placeholder="Date asserted in the record (optional, not verified)">
+                    <button id="btn-reg" class="btn w-full">Hash, Sign &amp; Issue Receipt</button>
+                    <div id="reg-result" class="text-xs font-mono break-all"></div>
+                </form>
+                <form class="space-y-2 bg-slate-900/60 border border-slate-800 rounded-xl p-3" onsubmit="verifyFile(event)">
+                    <div class="text-xs font-semibold text-slate-300">Check a file <span class="text-slate-500 font-normal">(public)</span></div>
+                    <input id="ver-file" type="file" class="inp" required>
+                    <button class="btn w-full">Is this exact file registered?</button>
+                    <div id="ver-result" class="text-xs font-mono break-all"></div>
+                </form>
+            </div>
+            <div id="ev-list" class="mt-4 space-y-2 max-h-56 overflow-y-auto pr-1 font-mono text-xs"></div>
+        </section>
+
+        <section class="card">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="h2"><span class="text-pink-400">■</span> Participant Receipt</h2>
+                <span class="text-[11px] text-slate-500">No token purchase or public disclosure needed</span>
+            </div>
+            <form class="grid sm:grid-cols-3 gap-2" onsubmit="lookupReceipt(event)">
+                <input id="rc-id" class="inp font-mono" placeholder="Receipt ID (rcpt_…)" required>
+                <input id="rc-token" type="password" class="inp font-mono" placeholder="Receipt token" required>
+                <button class="btn">Open receipt</button>
+            </form>
+            <div id="rc-view" class="mt-3 text-xs font-mono space-y-2"></div>
+        </section>
+
+        <section class="card flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="h2"><span class="text-blue-400">■</span> Event Stream &amp; Audit Log</h2>
+                <span id="log-count" class="text-xs font-mono text-slate-500">0 events</span>
+            </div>
+            <div id="log-container" class="bg-slate-950 rounded-xl p-4 font-mono text-xs text-slate-300 flex-1 overflow-y-auto max-h-56 border border-slate-800/80 space-y-1.5"></div>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <button onclick="verifyAudit()" class="flex-1 min-w-[140px] bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 px-4 rounded-xl text-xs">Verify Audit Chain</button>
+                <button onclick="showAudit()" class="btn">Show Server Audit Log</button>
+                <button onclick="pingServer()" class="btn">Ping /health</button>
+                <button onclick="clearLogs()" class="btn">Clear Stream</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="border-t border-slate-800/80 bg-cardBg/40 py-4 text-center text-xs text-slate-500 font-mono px-4">
+    ValorAiPlus Verification Console &bull; SHA-256 registry, hash-chained audit log, Merkle root, OpenTimestamps Bitcoin anchoring.
+    A hash proves a file is unchanged; an anchor proves when it existed. Neither proves authorship, truth, or legal service.
+</footer>
+
+<script>
+// ---------- config ----------
+// Order: ?api= query param, saved setting, window.VALOR_API_URL, same origin.
+const qp = new URLSearchParams(location.search).get('api');
+let API = (qp || localStorage.getItem('valor_api_url') || window.VALOR_API_URL || '').replace(/\/+$/, '');
+let KEY = sessionStorage.getItem('valor_api_key') || '';
+let connected = false;
+document.getElementById('api-url').value = API;
+document.getElementById('api-key').value = KEY;
+
+function toggleSettings() { document.getElementById('settings').classList.toggle('hidden'); }
+function saveSettings() {
+    API = document.getElementById('api-url').value.trim().replace(/\/+$/, '');
+    KEY = document.getElementById('api-key').value.trim();
+    localStorage.setItem('valor_api_url', API);
+    KEY ? sessionStorage.setItem('valor_api_key', KEY) : sessionStorage.removeItem('valor_api_key');
+    logMessage(`Settings saved. Backend: ${API || '(same origin)'}; operator key ${KEY ? 'set for this tab' : 'not set'}.`);
+    refreshAll();
+}
+function forgetKey() { KEY = ''; sessionStorage.removeItem('valor_api_key'); document.getElementById('api-key').value = ''; logMessage('Operator key removed from this tab.'); updateWriteButtons(); }
+
+// ---------- helpers ----------
+// Build DOM safely: all server data goes through textContent, never innerHTML.
+function h(tag, attrs = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v);
+    }
+    for (const k of kids.flat()) if (k != null) el.append(k instanceof Node ? k : String(k));
+    return el;
+}
+const short = s => s ? `${s.slice(0, 10)}…${s.slice(-6)}` : '—';
+const fmtTime = iso => iso ? new Date(iso).toLocaleString() : '—';
+const tone = s => /^(ok|enforcing|bitcoin-confirmed|configured|active.*|accepted|resolved)$/.test(s) ? 'emerald' : /halted|failed|failure|broken|rejected/.test(s) ? 'rose' : /pending|stale|empty|none|not-|writes-disabled/.test(s) ? 'amber' : 'slate';
+const badge = s => h('span', { class: `badge bg-${tone(s)}-500/10 text-${tone(s)}-400 border-${tone(s)}-500/30` }, s);
+async function copyText(t) { try { await navigator.clipboard.writeText(t); logMessage('Copied to clipboard.', 'success'); } catch { logMessage('Copy failed; select and copy manually.', 'warning'); } }
+
+async function api(path, opts = {}) {
+    const headers = Object.assign({}, opts.headers || {});
+    if (opts.receiptToken) headers['x-receipt-token'] = opts.receiptToken;
+    if (opts.json) { headers['content-type'] = 'application/json'; opts.body = JSON.stringify(opts.json); }
+    if (opts.auth) { if (!KEY) throw new Error('Operator API key not set (open Settings).'); headers['x-api-key'] = KEY; }
+    const t0 = performance.now();
+    const res = await fetch(API + path, { method: opts.method || 'GET', headers, body: opts.body });
+    const ms = Math.round(performance.now() - t0);
+    const ct = res.headers.get('content-type') || '';
+    const data = ct.includes('json') ? await res.json() : await res.text();
+    if (!res.ok) throw new Error(`${res.status} ${data && data.error ? data.error : res.statusText}`);
+    return { data, ms, status: res.status };
+}
+
+let logCount = 0;
+function logMessage(text, type = 'info') {
+    const c = document.getElementById('log-container');
+    const cls = { success: 'text-emerald-400', warning: 'text-amber-400', error: 'text-rose-400' }[type] || 'text-slate-300';
+    const ts = new Date().toTimeString().split(' ')[0];
+    c.append(h('div', { class: cls }, `[${ts}] ${text}`));
+    c.scrollTop = c.scrollHeight;
+    document.getElementById('log-count').textContent = `${++logCount} events`;
+}
+function clearLogs() { document.getElementById('log-container').replaceChildren(); logCount = 0; document.getElementById('log-count').textContent = '0 events'; }
+
+function setConnection(ok, detail) {
+    connected = ok;
+    const el = document.getElementById('backend-status'), dot = document.getElementById('hdr-dot');
+    const host = API ? new URL(API, location.href).host : location.host;
+    el.textContent = ok ? `SERVER: CONNECTED · ${host} · ${detail}` : `SERVER: UNAVAILABLE · ${detail}`;
+    el.className = `text-xs font-mono px-3 py-1.5 rounded-lg border ${ok ? 'text-emerald-400 bg-emerald-950/40 border-emerald-500/30' : 'text-rose-400 bg-rose-950/40 border-rose-500/30'}`;
+    dot.className = `h-3 w-3 rounded-full ${ok ? 'bg-emerald-500 animate-pulse shadow-lg shadow-emerald-500/50' : 'bg-rose-500'}`;
+    updateWriteButtons();
+}
+function updateWriteButtons() {
+    const can = connected && !!KEY;
+    document.getElementById('btn-anchor').disabled = !can;
+    document.getElementById('btn-reg').disabled = !can;
+    document.querySelectorAll('[data-write]').forEach(b => b.disabled = !can);
+}
+
+// ---------- panels ----------
+async function pingServer(quiet) {
+    try {
+        const { data, ms } = await api('/health');
+        setConnection(data.status === 'ok', `${ms} ms`);
+        if (!quiet) logMessage(`GET /health → ${data.status} in ${ms} ms`, 'success');
+        return true;
+    } catch (e) {
+        const msg = API ? e.message : 'no backend URL set (open Settings)';
+        setConnection(false, msg);
+        if (!quiet) logMessage(`GET /health failed: ${msg}. If the URL is right, check CORS (ALLOWED_ORIGINS) on the backend.`, 'error');
+        return false;
+    }
+}
+
+async function loadMetrics() {
+    const { data: m } = await api('/api/metrics');
+    document.getElementById('mem-val').textContent = m.hostMemUsedPct + '%';
+    document.getElementById('mem-bar').style.width = m.hostMemUsedPct + '%';
+    const cell = (k, v) => h('div', { class: 'bg-slate-900/80 p-2 rounded-lg border border-slate-800/60' }, h('div', { class: 'text-slate-500 text-[10px]' }, k), h('div', { class: 'text-slate-200' }, v));
+    const up = m.uptimeSec, upTxt = up > 3600 ? `${(up / 3600).toFixed(1)} h` : `${Math.round(up / 60)} min`;
+    document.getElementById('metrics-grid').replaceChildren(
+        cell('Process RSS', `${m.rssMB} MB`), cell('Heap used', `${m.heapUsedMB} / ${m.heapTotalMB} MB`),
+        cell('Load (1 min)', m.loadAvg1m), cell('Uptime', upTxt),
+        cell('Evidence files', m.evidenceCount), cell('Audit entries', m.auditEntries),
+    );
+    document.getElementById('metrics-time').textContent = `${m.node} · ${m.platform} · polled ${new Date().toLocaleTimeString()}`;
+}
+
+async function loadStatus() {
+    const { data } = await api('/api/status');
+    document.getElementById('status-time').textContent = new Date(data.checkedAt).toLocaleTimeString();
+    document.getElementById('components').replaceChildren(...data.components.map(c =>
+        h('div', { class: 'bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/60 flex justify-between items-center gap-2 min-w-0' },
+            h('span', { class: 'text-slate-300' }, c.name), badge(c.status))));
+    const merkle = data.components.find(c => c.name.startsWith('Merkle'));
+    document.getElementById('merkle-root').textContent = (merkle && merkle.root) || '(no evidence yet)';
+}
+
+async function loadManifest() {
+    const { data } = await api('/api/manifest');
+    const m = data.manifest;
+    document.getElementById('policy-ver').textContent = `policy ${m.policyVersion}`;
+    document.getElementById('modules').replaceChildren(...m.modules.map(x =>
+        h('div', { class: 'bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/60' },
+            h('div', { class: 'flex justify-between items-center gap-2' }, h('span', { class: 'text-slate-200 font-medium' }, x.module), badge(x.status)),
+            h('div', { class: 'text-slate-500 text-[11px] mt-1' }, x.limit || x.reason || ''))));
+    const sig = m.activationRecord.algorithms.find(a => a.algorithm.startsWith('ML-DSA'));
+    document.getElementById('sig-info').textContent = `Signed ${data.signature.algorithm} · key ${sig.publicKeyId} · manifest ${short(data.manifestHash)}`;
+}
+
+async function loadAnchors() {
+    const { data } = await api('/api/anchors');
+    const list = document.getElementById('anchor-list');
+    if (!data.length) { list.replaceChildren(h('div', { class: 'text-xs text-slate-500' }, 'No anchors yet. Register evidence, then anchor the current root.')); return; }
+    list.replaceChildren(...data.slice().reverse().map(a => {
+        const btc = (a.attestations || []).find(x => x.type === 'bitcoin');
+        return h('div', { class: 'bg-slate-900/90 border border-slate-800 p-3 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono' },
+            h('div', { class: 'space-y-1 min-w-0' },
+                h('div', { class: 'flex items-center gap-2 flex-wrap' }, h('span', { class: 'text-slate-400' }, 'ROOT:'), h('span', { class: 'text-slate-200', title: a.root }, short(a.root)), badge(a.status)),
+                h('div', { class: 'text-slate-500 text-[11px]' },
+                    `Submitted ${fmtTime(a.createdAt)} · ${a.leafCount} files`, btc ? ` · Bitcoin block ${btc.height}` : a.status === 'failed' ? ` · ${a.error || 'failed'}` : ` · ${(a.attestations || []).length} calendars`,
+                    a.updatedAt ? ` · checked ${fmtTime(a.updatedAt)}` : '')),
+            h('div', { class: 'flex gap-2 shrink-0' },
+                !['bitcoin-confirmed', 'failed'].includes(a.status) ? h('button', { class: 'btn', 'data-write': '1', onclick: () => upgradeAnchor(a.id) }, 'Check confirmation') : null,
+                a.status !== 'failed' ? h('a', { class: 'btn', href: `${API}/api/anchors/${encodeURIComponent(a.id)}/ots`, download: '' }, 'Download .ots') : null));
+    }));
+    updateWriteButtons();
+}
+
+async function loadEvidence() {
+    const list0 = document.getElementById('ev-list');
+    if (!KEY) { document.getElementById('ev-count').textContent = ''; list0.replaceChildren(h('div', { class: 'text-slate-500' }, 'The registry is private. Enter the operator key in Settings to view it.')); return; }
+    const { data } = await api('/api/evidence', { auth: true });
+    document.getElementById('ev-count').textContent = `${data.length} registered`;
+    const list = document.getElementById('ev-list');
+    if (!data.length) { list.replaceChildren(h('div', { class: 'text-slate-500' }, 'No evidence registered yet.')); return; }
+    list.replaceChildren(...data.slice().reverse().map(e =>
+        h('div', { class: 'bg-slate-900/80 border border-slate-800/60 p-2.5 rounded-xl' },
+            h('div', { class: 'flex justify-between gap-2' }, h('span', { class: 'text-slate-200 truncate' }, `${e.filename} · v${e.version}`), h('span', { class: 'text-sky-400 shrink-0' }, e.category)),
+            h('div', { class: 'text-slate-400 text-[11px]' }, e.receiptId, e.supersedes ? ` · corrects ${e.supersedes}` : ''),
+            h('div', { class: 'text-slate-500 text-[11px] break-all' }, `sha256 ${e.sha256}`),
+            h('div', { class: 'text-slate-500 text-[11px]' }, `${e.custody.length} custody events${e.assertedDate ? ' · asserted date ' + e.assertedDate : ''}`),
+            h('div', { class: 'text-slate-500 text-[11px]' }, `${(e.bytes / 1024).toFixed(1)} KB · ${fmtTime(e.registeredAt)}${e.ipfsCid ? ' · IPFS ' + e.ipfsCid : ''}`),
+            e.description ? h('div', { class: 'text-slate-400 text-[11px] mt-1' }, e.description) : null)));
+}
+
+async function refreshAll() {
+    if (!(await pingServer(true))) {
+        logMessage(API ? 'Backend unreachable. Panels show no data rather than simulated values.' : 'No backend URL configured. Open Settings and enter it.', 'warning');
+        return;
+    }
+    const results = await Promise.allSettled([loadMetrics(), loadStatus(), loadManifest(), loadAnchors(), loadEvidence()]);
+    const failed = results.filter(r => r.status === 'rejected');
+    failed.forEach(r => logMessage(`Refresh error: ${r.reason.message}`, 'error'));
+    if (!failed.length) logMessage('All panels refreshed from server.', 'success');
+}
+
+// ---------- actions ----------
+async function registerEvidence(ev) {
+    ev.preventDefault();
+    const file = document.getElementById('reg-file').files[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('file', file); fd.append('category', document.getElementById('reg-cat').value);
+    fd.append('description', document.getElementById('reg-desc').value);
+    const ad = document.getElementById('reg-date').value.trim(); if (ad) fd.append('assertedDate', ad);
+    const out = document.getElementById('reg-result'); out.replaceChildren();
+    logMessage(`Uploading ${file.name} (${(file.size / 1024).toFixed(1)} KB)…`);
+    try {
+        const { data } = await api('/api/evidence', { method: 'POST', body: fd, auth: true });
+        if (data.duplicate) { logMessage(`Already registered as ${data.receiptId}`, 'warning'); out.textContent = `Already registered as ${data.receiptId}`; return; }
+        const rc = data.receipt;
+        logMessage(`Receipt ${rc.receiptId} issued · sha256 ${rc.sha256} · signed ${data.signature.algorithm}`, 'success');
+        ev.target.reset();
+        out.replaceChildren(h('div', { class: 'bg-amber-950/40 border border-amber-500/30 rounded-lg p-2 space-y-1 text-amber-200' },
+            h('div', {}, 'Give these to the participant. The token is shown only once.'),
+            h('div', { class: 'text-slate-200' }, `Receipt ID: ${rc.receiptId}`),
+            h('div', { class: 'text-slate-200' }, `Token: ${data.receiptToken}`),
+            h('button', { type: 'button', class: 'btn', onclick: () => copyText(`Receipt ID: ${rc.receiptId}\nReceipt token: ${data.receiptToken}`) }, 'Copy both')));
+        await Promise.allSettled([loadEvidence(), loadStatus(), loadMetrics()]);
+    } catch (e) { logMessage(`Register failed: ${e.message}`, 'error'); }
+}
+
+async function verifyFile(ev) {
+    ev.preventDefault();
+    const file = document.getElementById('ver-file').files[0];
+    if (!file) return;
+    const out = document.getElementById('ver-result');
+    const fd = new FormData(); fd.append('file', file);
+    try {
+        const { data } = await api('/api/verify', { method: 'POST', body: fd });
+        out.className = `text-xs font-mono break-all ${data.registered ? 'text-emerald-400' : 'text-amber-400'}`;
+        out.textContent = data.registered
+            ? `MATCH · this exact file is registered · anchoring: ${data.anchoring.map(a => a.status).join(', ') || 'not yet submitted'} · ${data.sha256}`
+            : `NO MATCH · this exact file is not registered · ${data.sha256}`;
+        logMessage(`Verify ${file.name}: ${data.registered ? 'match' : 'no match'}`, data.registered ? 'success' : 'warning');
+    } catch (e) { out.textContent = e.message; logMessage(`Verify failed: ${e.message}`, 'error'); }
+}
+
+async function anchorNow() {
+    logMessage('Submitting current Merkle root to OpenTimestamps calendars…');
+    try {
+        const { data } = await api('/api/anchors', { method: 'POST', auth: true });
+        logMessage(`Anchor ${data.id} accepted by ${data.attestations.length} calendars · status ${data.status}. Check back in a few hours for Bitcoin confirmation.`, 'success');
+        await Promise.allSettled([loadAnchors(), loadStatus()]);
+    } catch (e) { logMessage(`Anchor failed: ${e.message}`, 'error'); }
+}
+
+async function upgradeAnchor(id) {
+    logMessage(`Checking calendars for Bitcoin confirmation of ${id}…`);
+    try {
+        const { data } = await api(`/api/anchors/${encodeURIComponent(id)}/upgrade`, { method: 'POST', auth: true });
+        const btc = data.attestations.find(x => x.type === 'bitcoin');
+        logMessage(btc ? `Confirmed in Bitcoin block ${btc.height}.` : 'Still pending. Bitcoin confirmation usually takes a few hours.', btc ? 'success' : 'warning');
+        await Promise.allSettled([loadAnchors(), loadStatus()]);
+    } catch (e) { logMessage(`Check failed: ${e.message}`, 'error'); }
+}
+
+async function verifyAudit() {
+    try {
+        const { data } = await api('/api/audit/verify');
+        data.ok ? logMessage(`Audit chain intact · ${data.entries} entries · head ${short(data.head)}`, 'success')
+                : logMessage(`Audit chain BROKEN at entry ${data.brokenAt} of ${data.entries}. History was altered.`, 'error');
+    } catch (e) { logMessage(`Audit verify failed: ${e.message}`, 'error'); }
+}
+
+async function showAudit() {
+    try {
+        const { data } = await api('/api/audit', { auth: true });
+        if (!data.length) return logMessage('Server audit log is empty.');
+        data.slice(-20).forEach(e => logMessage(`audit #${e.seq} ${e.action} ${JSON.stringify(e.data)} · ${short(e.hash)}`));
+    } catch (e) { logMessage(`Audit load failed: ${e.message}`, 'error'); }
+}
+
+// ---------- participant receipt ----------
+let RC = null;
+async function lookupReceipt(ev) {
+    if (ev) ev.preventDefault();
+    const id = document.getElementById('rc-id').value.trim(), tok = document.getElementById('rc-token').value.trim();
+    const view = document.getElementById('rc-view');
+    try {
+        const { data } = await api(`/api/receipts/${encodeURIComponent(id)}`, { receiptToken: tok });
+        RC = { id, tok };
+        const r = data.receipt;
+        const row = (k, v) => h('div', { class: 'flex gap-2' }, h('span', { class: 'text-slate-500 w-28 shrink-0' }, k), h('span', { class: 'text-slate-200 break-all' }, v ?? '—'));
+        view.replaceChildren(
+            h('div', { class: 'bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1' },
+                row('Receipt', `${r.receiptId} · version ${r.version}${r.supersedes ? ' · corrects ' + r.supersedes : ''}`),
+                row('File', `${data.record.filename} · ${data.record.category}`),
+                row('Received', fmtTime(r.receivedAt)),
+                row('Asserted date', r.assertedDate ? `${r.assertedDate} (claimed, not verified)` : 'none given'),
+                row('SHA-256', r.sha256), row('SHA3-512', r.sha3_512),
+                row('Signature', `${data.signature.algorithm} · key ${data.signature.keyId}`),
+                data.supersededBy.length ? row('Superseded by', data.supersededBy.join(', ')) : null),
+            h('div', { class: 'bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1' },
+                h('div', { class: 'text-slate-400' }, 'Anchoring'),
+                ...data.anchoring.map(a => h('div', { class: 'flex flex-wrap gap-2 items-center' }, badge(a.status), h('span', {}, a.destination),
+                    a.root ? h('span', { class: 'text-slate-500' }, `root ${short(a.root)}${a.bitcoinBlock ? ' · block ' + a.bitcoinBlock : ''} · proof ${a.inclusionProof.length} steps`) : null))),
+            h('div', { class: 'bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1' },
+                h('div', { class: 'text-slate-400' }, 'Custody'),
+                ...data.custody.map((c, i) => h('div', {}, `#${i} ${fmtTime(c.at)} · ${c.event} · ${c.by}${c.note ? ' · ' + c.note : ''}`))),
+            h('div', { class: 'bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1' },
+                h('div', { class: 'text-slate-400' }, 'Corrections & reviews'),
+                ...(data.corrections.length + data.reviews.length ? [] : [h('div', { class: 'text-slate-500' }, 'None.')]),
+                ...data.corrections.map(c => h('div', { class: 'flex flex-wrap gap-2 items-center' }, badge(c.disposition), `${c.type} · ${c.reason}${c.newReceiptId ? ' → ' + c.newReceiptId : ''}`)),
+                ...data.reviews.map(v => h('div', { class: 'flex flex-wrap gap-2 items-center' }, badge(v.disposition), `review · ${v.reason}`))),
+            h('form', { class: 'bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-2', onsubmit: submitCorrection },
+                h('div', { class: 'text-slate-400' }, 'Submit a correction or challenge'),
+                h('input', { id: 'cr-file', type: 'file', class: 'inp' }),
+                h('input', { id: 'cr-idx', class: 'inp', placeholder: 'Custody entry # being challenged (optional, when no file)' }),
+                h('input', { id: 'cr-reason', class: 'inp', placeholder: 'Reason (required)', required: '' }),
+                h('div', { class: 'flex gap-2 flex-wrap' }, h('button', { class: 'btn' }, 'Submit correction'),
+                    h('button', { type: 'button', class: 'btn', onclick: requestReview }, 'Request human review'))));
+        logMessage(`Opened receipt ${id}`, 'success');
+    } catch (e) { view.replaceChildren(h('div', { class: 'text-rose-400' }, e.message)); logMessage(`Receipt lookup failed: ${e.message}`, 'error'); }
+}
+async function submitCorrection(ev) {
+    ev.preventDefault();
+    const fd = new FormData(); const f = document.getElementById('cr-file').files[0];
+    if (f) fd.append('file', f);
+    const idx = document.getElementById('cr-idx').value.trim(); if (!f && idx) fd.append('custodyEntryIndex', idx);
+    fd.append('reason', document.getElementById('cr-reason').value.trim());
+    try {
+        const { data } = await api(`/api/receipts/${encodeURIComponent(RC.id)}/corrections`, { method: 'POST', body: fd, receiptToken: RC.tok });
+        logMessage(`Correction ${data.correctionId} recorded (${data.type})${data.newReceiptId ? ' · new version ' + data.newReceiptId : ''}`, 'success');
+        lookupReceipt();
+    } catch (e) { logMessage(`Correction failed: ${e.message}`, 'error'); }
+}
+async function requestReview() {
+    const reason = document.getElementById('cr-reason').value.trim();
+    if (!reason) return logMessage('Enter a reason first.', 'warning');
+    try {
+        const { data } = await api(`/api/receipts/${encodeURIComponent(RC.id)}/review`, { method: 'POST', json: { reason }, receiptToken: RC.tok });
+        logMessage(`Review request ${data.reviewId} recorded.`, 'success'); lookupReceipt();
+    } catch (e) { logMessage(`Review request failed: ${e.message}`, 'error'); }
+}
+
+// ---------- safe mode ----------
+async function haltOp() {
+    const operation = prompt('Operation to halt: registration or anchoring');
+    if (!operation) return;
+    const rule = prompt('Rule that triggered the halt'); if (!rule) return;
+    const lastReliableObservation = prompt('Last reliable observation (optional)') || '';
+    const reviewAuthority = prompt('Authority responsible for review'); if (!reviewAuthority) return;
+    try { await api('/api/safe-mode', { method: 'POST', auth: true, json: { operation: operation.trim(), rule, lastReliableObservation, reviewAuthority } });
+        logMessage(`Safe Mode engaged for ${operation}.`, 'warning'); loadStatus();
+    } catch (e) { logMessage(`Halt failed: ${e.message}`, 'error'); }
+}
+async function restartOp() {
+    const op = prompt('Operation to restart: registration or anchoring'); if (!op) return;
+    const authorization = prompt('Recorded authorization for restart (who approved and why)'); if (!authorization) return;
+    try { const { data } = await api(`/api/safe-mode/${encodeURIComponent(op.trim())}/restart`, { method: 'POST', auth: true, json: { authorization } });
+        logMessage(`${data.operation} restarted · fresh integrity check: ${data.freshObservation.mismatched} mismatches.`, 'success'); loadStatus();
+    } catch (e) { logMessage(`Restart failed: ${e.message}`, 'error'); }
+}
+
+// ---------- boot ----------
+logMessage('Console loaded. All values below come from the backend; nothing is simulated.');
+refreshAll();
+setInterval(() => pingServer(true), 30000);
+setInterval(() => { if (connected) Promise.allSettled([loadMetrics(), loadStatus()]); }, 60000);
+</script>
+</body>
+</html>

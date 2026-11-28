@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: valoraiplus-verification-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: SIGNING_SEED
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: evidence-data
+      mountPath: /var/data
+      sizeGB: 5
