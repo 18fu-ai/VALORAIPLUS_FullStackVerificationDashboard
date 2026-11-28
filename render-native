@@ -1,0 +1,32 @@
+# Valor Ai+ · That's Edutainment · Author: Donny Gillson SGAU
+# PREPARATION ONLY: review the actual plan and obtain approval before creating resources.
+# Unsealed native source build, not an authenticated release or a Node observer.
+# Manual flags below have no values here. No private keys or runtime credentials.
+# Blueprint autoSync: false belongs to the Blueprint creation parameter, NOT YAML.
+version: "1"
+previews:
+  generation: 'off'
+services:
+  - type: web
+    name: valor-native-dashboard
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    numInstances: 1
+    dockerfilePath: ./Dockerfile.native-archive
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /ready
+    disk:
+      name: valor-native-state
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: VALOR_NATIVE_DATA
+        value: /data/native
+      - key: VALOR_DASHBOARD_BRIDGE_TOKEN
+        generateValue: true
+      - key: VALOR_INITIALIZE_NATIVE
+        sync: false
+      - key: VALOR_ALLOW_UNSEALED_NATIVE
+        sync: false

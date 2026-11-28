@@ -1,0 +1,7 @@
+# Valor Ai+ · That's Edutainment · Author: Donny Gillson SGAU
+# Dockerfile-specific ignore: replaces any repository-root .dockerignore.
+# Allow exactly these three root files; no source tree, credentials or other code.
+**
+!valor-genuine-native-render-preparation.zip
+!Dockerfile.native-archive
+!Dockerfile.native-archive.dockerignore
